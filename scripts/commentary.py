@@ -60,7 +60,10 @@ def fmt_kpis(dash):
             c = k.get(key)
             if c is None:
                 continue
-            seg += "，%s %s" % (lbl, ("%+.2fpp" % c) if k.get("is_rate") else "%+.1f%%" % c)
+            if k.get("chg_unit") == "bp":
+                seg += "，%s %+.1fbp" % (lbl, c)
+            else:
+                seg += "，%s %s" % (lbl, ("%+.2fpp" % c) if k.get("is_rate") else "%+.1f%%" % c)
         lines.append("- " + seg)
     return "\n".join(lines)
 
@@ -78,6 +81,29 @@ def fmt_fms(dash):
     return "\n".join(out)
 
 
+def fmt_credit(dash):
+    """信用利差是 bp，不是百分数。没有这块就当没有，点评不该为此失败。"""
+    try:
+        sheet = ((dash.get("panels") or {}).get("credit") or {}).get("sheet") or {}
+    except Exception:                                    # noqa: BLE001
+        return ""
+    rows = sheet.get("rows") or []
+    if not rows and not sheet.get("benchmark"):
+        return ""
+    lines = ["AI 产业链 5Y CDS（bp，SEC/CFTC 成交回报，不是股价，也不是做市商报价）："]
+    bench = sheet.get("benchmark")
+    if bench:
+        lines.append("- 基准 CDX IG %s bp（%s）" % (bench.get("bp"), bench.get("as_of")))
+    for r in rows[:8]:
+        lines.append("- %s %s bp，1周 %s bp，1月 %s bp，截至 %s%s" % (
+            r.get("name"), r.get("bp"),
+            "—" if r.get("chg_1w") is None else "%+.1f" % r["chg_1w"],
+            "—" if r.get("chg_1m") is None else "%+.1f" % r["chg_1m"],
+            r.get("as_of"), "，已超过两周没有新成交" if r.get("stale") else ""))
+    lines.append("风险中性 PD 是 R=40% 的换算，不是真实世界违约率。正数表示利差走阔。")
+    return "\n".join(lines)
+
+
 def build_prompt(dash):
     ep = dash.get("erp_pctiles") or {}
     erp_line = ""
@@ -85,9 +111,9 @@ def build_prompt(dash):
         erp_line = ("\nERP %.2f%%（%s），月度分位 %d%%，样本 %s 起共 %d 个月。"
                     % (ep["erp"], (ep.get("month") or "")[:7], ep["p_monthly"],
                        ep.get("span_from", "2008-09"), ep.get("n_months", 0)))
-    return ("今天是 %s。以下是看板当日读数。\n\n%s\n%s\n\n%s\n\n请写今天的点评。"
+    return ("今天是 %s。以下是看板当日读数。\n\n%s\n%s\n\n%s\n\n%s\n\n请写今天的点评。"
             % (datetime.datetime.now(BJT).strftime("%Y-%m-%d"),
-               fmt_kpis(dash), erp_line, fmt_fms(dash)))
+               fmt_kpis(dash), erp_line, fmt_fms(dash), fmt_credit(dash)))
 
 
 def _client():

@@ -14,6 +14,7 @@
 | ⑤ | 比特币 | 日频 | Coinbase Exchange BTC-USD | 2015-07 |
 | ⑥ | GPU 租赁价格指数 | 日频 | Silicon Data SiliconIndex | 2026-08-23（见下） |
 | ⑦ | 美银基金经理调查：拥挤交易与反向交易 | 月频 | BofA Global FMS（派生口径，见下） | 2025-10 |
+| ⑧ | AI 产业链信用利差（5Y CDS，bp） | 有成交才有点 | irates.today 汇总的 SEC / CFTC 公开成交 | 单名约 2024-10；CDX 2024-09 |
 
 ## 目录
 
@@ -27,6 +28,8 @@ data/
   gold.csv             date, usd_per_oz
   bitcoin.csv          date, close, high, low
   gpu_rental.csv       date, gpu, segment, usd_per_hr
+  credit_spreads.csv   date, slug, name, group, kind, cds_5y_bp, ...（5Y CDS，bp）
+  credit_spread_status.json  上一轮信用利差抓取的出处、对账和告警
   bofa_fms.csv             month, cash_pct, top_crowded_trade, ..., confidence, sources, notes
   bofa_fms_crowded.csv     month, rank, trade, trade_cn, pct
   bofa_fms_contrarian.csv  month, kind, rank, item, item_cn, pct
@@ -118,9 +121,28 @@ Neo-Cloud 与超大规模云两档，H200 / B200 / MI300X 只公开 Neo-Cloud �
 
 两条路径都是**按月幂等替换**，互不覆盖对方的月份。若超过 45 天没有新一期，看板面板会自己标出来。
 
+**⑧ 信用利差是成交，不是股价，也不是做市商报价。** 可比表只放能取到公开 5 年期 CDS 的名字，
+按利差从宽到紧排。单名来自 SEC 证券型互换公开播报（DTCC），一天一个数，没有 5 年期成交的日子留空；
+CDX.NA.IG 5 年是同日 CFTC 指数成交的中位数。两条都由 [irates.today](https://irates.today/about.html)
+做成派生序列，本仓库带署名使用，**不保存原始逐笔**。
+
+1 周 = 截至日往前 5 个工作日，1 月 = 往前 21 个工作日（周一至周五），取该日或之前最后一笔成交相减。
+这和 irates.today 汇总表上的 1 week / 1 month 是同一窗口，不是 30 个自然日。
+表上的「5 年风险中性 PD」用回收率 R=40%、`PD=1−e^(−5s/0.6)`，**是风险中性换算，不是真实世界违约率**。
+评级和代表性债券收益率不在这条成交带上，页面不编。新闻里的 Markit / S&P 综合报价、以及用债券成交
+拟合出来的模型利差，是另一种数，不和成交写在同一列。
+
+Meta 是超大规模算力的买方，并不是亚马逊、微软、Alphabet、甲骨文那种意义上的公有云厂商。
+台积电、ASML、美光、SK 海力士、三星、Marvell、超微电脑、慧与、Arista、阿里巴巴、Nebius、
+Applied Digital、OpenAI、Anthropic、xAI、Vertiv、Equinix 在公开单名板上没有页面时只出现在覆盖说明里。
+站点地图以后若多挂出有 CSV 的名字，下一次日更会自动收进表。
+
+这一类抓取失败**不会**让「数据更新」整轮失败：脚本留下上次的 CSV，看板标明沿用上次，其余序列照常提交。
+
 ## 运行
 
 ```bash
+python3 scripts/credit_spreads.py --dry-run   # 只打印信用利差，不写库
 python3 scripts/fetch_all.py            # 增量
 python3 scripts/fetch_all.py --full     # 全量回补
 python3 scripts/build_dashboard.py      # 重建 index.html + dashboard.json + latest.md

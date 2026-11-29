@@ -162,6 +162,9 @@ def compose(dash, report, build_failed):
         if age >= 3:
             seg += "（截至%s，上游已%d天未放数）" % (h100["date"][5:], age)
         lines.append(seg)
+    credit_line = _credit_line(dash)
+    if credit_line:
+        lines.append(credit_line)
 
     alerts = []
     for short, real_name, nom_name in TENORS:
@@ -204,6 +207,44 @@ def compose(dash, report, build_failed):
 
 
 COMMENTARY = os.path.join(DATA, "commentary.md")
+
+
+def _bp(v):
+    if v is None:
+        return "—"
+    n = float(v)
+    body = str(int(round(n))) if abs(n - round(n)) < 0.05 else "%.1f" % n
+    return body
+
+
+def _signed_bp(v):
+    if v is None:
+        return ""
+    n = float(v)
+    sign = "+" if n > 0 else ("-" if n < 0 else "")
+    return sign + _bp(abs(n))
+
+
+def _credit_line(dash):
+    """飞书里的一行信用利差。没有这块数据就跳过，不能挡住其余推送。"""
+    try:
+        sheet = ((dash.get("panels") or {}).get("credit") or {}).get("sheet") or {}
+        rows = sheet.get("rows") or []
+        bits = []
+        for r in rows[:3]:
+            bit = "%s %s" % (r.get("name"), _bp(r.get("bp")))
+            w = _signed_bp(r.get("chg_1w"))
+            if w:
+                bit += "(%s/1周)" % w
+            bits.append(bit)
+        bench = sheet.get("benchmark")
+        if bench and bench.get("bp") is not None:
+            bits.append("CDX IG %s" % _bp(bench.get("bp")))
+        if not bits:
+            return ""
+        return "信用利差 5Y CDS " + " · ".join(bits) + " bp（成交回报）"
+    except Exception:                                    # noqa: BLE001
+        return ""
 
 
 def today_commentary():
