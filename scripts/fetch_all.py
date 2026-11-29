@@ -9,6 +9,7 @@
   data/bitcoin.csv         BTC-USD 日收盘                           日频  Coinbase
   data/gpu_rental.csv      H100/H200/A100/B200/MI300X 租赁指数      日频  Silicon Data
   data/erp_monthly.csv     Damodaran 隐含股权风险溢价               月频  NYU Stern
+  data/credit_spreads.csv  AI 产业链 5Y CDS（bp）与 CDX IG          有成交才有点  irates.today
 
 用法：
   python3 scripts/fetch_all.py            # 增量（日常）
@@ -25,6 +26,7 @@ import xml.etree.ElementTree as ET
 import zipfile
 
 from common import DATA, http_get, http_get_json, merge_csv, parse_fred_csv, read_csv
+from credit_spreads import fetch_credit_spreads
 
 TODAY = datetime.date.today()
 FULL = "--full" in sys.argv
@@ -725,7 +727,11 @@ def fetch_erp_annual():
 JOBS = [("实际利率期限结构", fetch_real_rate),
         ("通胀预期", fetch_inflation_expectations), ("股指", fetch_equity),
         ("黄金", fetch_gold), ("比特币", fetch_bitcoin),
-        ("GPU租赁指数", fetch_gpu), ("隐含股权风险溢价", fetch_erp), ("年度ERP(65年)", fetch_erp_annual)]
+        ("GPU租赁指数", fetch_gpu), ("隐含股权风险溢价", fetch_erp), ("年度ERP(65年)", fetch_erp_annual),
+        ("AI信用利差", fetch_credit_spreads)]
+# 信用利差抓取失败不能把整轮打红：函数自己会留下旧 CSV 并返回成功元组。
+# 这里再兜一层，防止它抛出时仍被记成 ok:false，最后一步把 workflow 标红。
+SOFT_JOBS = {"AI信用利差"}
 
 
 def main():
@@ -745,6 +751,14 @@ def main():
                   % (name, label, total, added, last,
                      "  [源:%s]" % src if src else ""), flush=True)
         except Exception as e:                        # noqa: BLE001
+            if label in SOFT_JOBS:
+                report.append({"job": fn.__name__, "label": label, "ok": True,
+                               "rows": 0, "added": 0, "last_date": "",
+                               "source": "保留上次（%s: %s）" % (type(e).__name__, e)})
+                print("[warn] %-14s %-22s %s: %s（不中断整轮）"
+                      % (fn.__name__, label, type(e).__name__, e),
+                      file=sys.stderr, flush=True)
+                continue
             failed.append(label)
             report.append({"job": fn.__name__, "label": label, "ok": False,
                            "error": "%s: %s" % (type(e).__name__, e)})

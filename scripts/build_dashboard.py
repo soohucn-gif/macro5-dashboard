@@ -12,6 +12,7 @@ import json
 import os
 
 from common import DATA, ROOT, read_csv
+from credit_spreads import credit_bundle
 
 TODAY = datetime.date.today()
 WINDOW_START = (TODAY - datetime.timedelta(days=3660)).isoformat()   # 约 10 年
@@ -293,16 +294,19 @@ def build():
     # （FRED H.15 次日才发 + 周末 + 假日）。
     STALE_DAYS = 7
 
-    def add_kpi(name, unit, p, label, note, is_rate=False, daily=False):
+    def add_kpi(name, unit, p, label, note, is_rate=False, daily=False, chg_unit=None):
         d, v = last_valid(p, label)
         if v is None:
             return
         d30, pct30 = change(p, label, 30)
         d365, pct365 = change(p, label, 365)
+        use_abs = is_rate or chg_unit == "bp"
         k = {"name": name, "unit": unit, "date": d, "value": v, "note": note,
              "is_rate": is_rate,
-             "chg_30": d30 if is_rate else pct30,
-             "chg_365": d365 if is_rate else pct365}
+             "chg_30": d30 if use_abs else pct30,
+             "chg_365": d365 if use_abs else pct365}
+        if chg_unit:
+            k["chg_unit"] = chg_unit
         age = (TODAY - datetime.date.fromisoformat(d)).days
         if daily and age > STALE_DAYS:
             k["stale_days"] = age
@@ -332,6 +336,10 @@ def build():
     for lab in sorted(p_gpu["series"]):
         if lab.startswith("H100") or lab.startswith("B200"):
             add_kpi("GPU " + lab, "美元/小时", p_gpu, lab, "Silicon Data · 日频", daily=True)
+    credit = credit_bundle(TODAY)
+    for spec in credit["kpis"]:
+        add_kpi(spec["name"], spec["unit"], credit["panel"]["data"], spec["label"],
+                spec["note"], chg_unit=spec.get("chg_unit"), daily=spec.get("daily", False))
     add_kpi("FMS 现金水位", "%", p_fms, "现金水位 %", "美银基金经理调查 · 月频", True)
     add_kpi("FMS 头号拥挤交易", "%", p_fms, "头号拥挤交易 拥挤度 %",
             (fms[-1]["top_crowded_trade"] if fms else "") + " · 月频", True)
@@ -424,7 +432,8 @@ def build():
                            "本仓库每日抓取累积，历史自 2026-08-23 起在此逐日生长。",
                     "unit": "美元/小时", "freq": "日频",
                     "source": "Silicon Data · SiliconIndex", "data": p_gpu},
-            "fms": {"title": "⑧ 美银基金经理调查：拥挤交易与反向交易",
+            "credit": credit["panel"],
+            "fms": {"title": "⑨ 美银基金经理调查：拥挤交易与反向交易",
                     "sub": "BofA Global FMS 月度问卷。现金水位是老牌反向指标"
                            "（<4.0% 触发 sell signal）；拥挤度看的是共识有多挤，"
                            "反向交易看的是没人站的那一边。" + fms_stale,
@@ -432,7 +441,7 @@ def build():
                     "tables": fms_tables,
                     "source": "BofA Global Fund Manager Survey（派生数字口径，不含原图）",
                     "data": p_fms},
-            "normalized": {"title": "⑨ 跨资产归一对比",
+            "normalized": {"title": "⑩ 跨资产归一对比",
                            "sub": "所选区间的起点 = 100，对数坐标；切换区间基期会跟着走。"
                                   "看的是相对赔率，不是绝对价格。",
                            "unit": "指数 (区间起点=100)", "freq": "日频", "log": True,
@@ -452,12 +461,22 @@ def write_summary(d):
              "|---|---:|---|---:|---:|"]
     for k in d["kpis"]:
         unit = (" " + k["unit"]) if k["unit"] and k["unit"] != "%" else k["unit"]
-        val = "%s%s" % (("{:,.2f}".format(k["value"]) if k["value"] >= 100
-                         else "%.2f" % k["value"]), unit)
+        if k.get("chg_unit") == "bp":
+            v = k["value"]
+            if abs(v - round(v)) < 0.05:
+                num = "{:,.0f}".format(v) if v >= 1000 else str(int(round(v)))
+            else:
+                num = "{:,.1f}".format(v) if v >= 1000 else "%.1f" % v
+            val = num + " bp"
+        else:
+            val = "%s%s" % (("{:,.2f}".format(k["value"]) if k["value"] >= 100
+                             else "%.2f" % k["value"]), unit)
 
         def fmt(x):
             if x is None:
                 return "—"
+            if k.get("chg_unit") == "bp":
+                return "%+.0f bp" % x if abs(x - round(x)) < 0.05 else "%+.1f bp" % x
             return ("%+.2f pp" % x) if k["is_rate"] else ("%+.1f%%" % x)
         date = k["date"] + (" ⚠ %d 天没更新" % k["stale_days"] if k.get("stale_days") else "")
         lines.append("| %s | %s | %s | %s | %s |"
@@ -470,6 +489,33 @@ def write_summary(d):
             continue
         lines.append("| %s | %s | %s | %s | %d |"
                      % (p["title"], p["freq"], dd[0], dd[-1], len(dd)))
+    sheet = (d["panels"].get("credit") or {}).get("sheet") or {}
+    if sheet.get("benchmark") or sheet.get("rows"):
+        lines += ["", "## AI 产业链信用利差（5Y CDS，bp，成交回报）", ""]
+        bench = sheet.get("benchmark")
+        if bench:
+            lines.append("基准 CDX.NA.IG 5Y 中位数 **%s bp**（截至 %s，1周 %s，1月 %s，风险中性 PD %s%%）。"
+                         % (bench["bp"], bench["as_of"],
+                            "—" if bench.get("chg_1w") is None else "%+.1f bp" % bench["chg_1w"],
+                            "—" if bench.get("chg_1m") is None else "%+.1f bp" % bench["chg_1m"],
+                            bench.get("pd_rn")))
+            lines.append("")
+        lines += ["| 名称 | 分组 | 5Y CDS | 1周 | 1月 | 风险中性 PD | 截至 |",
+                  "|---|---|---:|---:|---:|---:|---|"]
+        for r in sheet.get("rows") or []:
+            def signed(v):
+                if v is None:
+                    return "—"
+                return "%+.0f bp" % v if abs(v - round(v)) < 0.05 else "%+.1f bp" % v
+            stale = " ⚠" if r.get("stale") else ""
+            lines.append("| %s | %s | %s | %s | %s | %s%% | %s%s |" % (
+                r["name"], r["group"], r["bp"], signed(r.get("chg_1w")), signed(r.get("chg_1m")),
+                r.get("pd_rn"), r["as_of"], stale))
+        lines += ["", "Meta 是超大规模算力的买方，并不是亚马逊、微软、Alphabet、甲骨文那种意义上的公有云厂商。",
+                  "风险中性 PD 用 R=40%、PD=1−e^(−5s/0.6)，不是真实世界违约率。",
+                  "来源：irates.today 汇总的 SEC / CFTC 公开成交。没有成交的名字不进表。"]
+        for c in sheet.get("coverage") or []:
+            lines.append("- %s：%s" % (c["group"], c["text"]))
     lines += ["", "> 完整历史见 `data/*.csv`；看板见 `index.html`。"]
     txt = "\n".join(lines) + "\n"
     with open(os.path.join(DATA, "latest.md"), "w", encoding="utf-8") as fh:

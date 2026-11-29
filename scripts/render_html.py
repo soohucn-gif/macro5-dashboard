@@ -108,6 +108,19 @@ footer a{color:var(--accent)}
 footer ul{padding-left:18px;margin:8px 0}
 .note{background:var(--chip);border-radius:8px;padding:10px 12px;font-size:12px;
   color:var(--muted);margin:0 0 12px}
+.sheetwrap{overflow-x:auto;margin-top:6px}
+.sheet{width:100%;border-collapse:collapse;font-size:12.5px}
+.sheet th,.sheet td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);
+  vertical-align:top}
+.sheet th{color:var(--muted);font-weight:500;font-size:11.5px;white-space:nowrap}
+.sheet td.num,.sheet th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sheet tr.stale td{color:var(--muted)}
+.tag{display:inline-block;background:var(--chip);border-radius:4px;padding:0 6px;
+  font-size:11px;color:var(--muted)}
+.bench{background:var(--chip);border-radius:8px;padding:10px 12px;margin:4px 0 10px}
+.bench b{font-weight:600}
+.cov{margin-top:12px}
+.cov h3{font-size:12.5px;margin:10px 0 2px}
 @media(max-width:560px){h1{font-size:19px} .wrap{padding:20px 12px 48px}
   .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .kpi{padding:10px 11px} .kpi .k-val{font-size:18px}
@@ -120,7 +133,7 @@ footer ul{padding-left:18px;margin:8px 0}
 <header>
   <div>
     <h1>五大类数据看板</h1>
-    <div class="sub">利率期限结构 · 通胀预期 · 股权风险溢价 · 股指 · 黄金 · 比特币 · GPU 租赁 · 美银 FMS</div>
+    <div class="sub">利率期限结构 · 通胀预期 · 股权风险溢价 · 股指 · 黄金 · 比特币 · GPU 租赁 · 信用利差 · 美银 FMS</div>
   </div>
   <div class="sub tnum">最后更新 <span id="gen"></span></div>
 </header>
@@ -141,6 +154,9 @@ footer ul{padding-left:18px;margin:8px 0}
     <li>比特币 — Coinbase Exchange BTC-USD 日线收盘。</li>
     <li>GPU 租赁价格指数 — Silicon Data SiliconIndex；公开层仅提供滚动 7 天窗口，
         本仓库每日抓取累积。</li>
+    <li>AI 产业链信用利差 — irates.today 汇总的公开成交：单名 5 年期 CDS 来自 SEC 证券型互换
+        播报（DTCC），CDX.NA.IG 5 年期来自 CFTC Part 43 指数成交的当日中位数。
+        是成交回报，不是做市商报价。派生序列可带署名使用；原始逐笔不在本仓库。</li>
     <li>美银基金经理调查 — BofA Global Fund Manager Survey，每月中旬发布。本仓库只收录
         <b>派生的数字口径</b>（现金水位、拥挤交易与尾部风险的排名占比、官方 Contrarian
         Trades 标签），<b>不转载 BofA 原始图表与报告正文</b>，其版权归 BofA Global
@@ -164,6 +180,18 @@ function cssv(n){return getComputedStyle(document.documentElement).getPropertyVa
 function esc(s){
   return String(s===null||s===undefined?"":s).replace(/[&<>"']/g,function(c){
     return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});
+}
+function fmtBp(v){
+  if(v===null||v===undefined||v!==v) return "—";
+  var n=Math.round(v*10)/10;
+  if(Math.abs(n-Math.round(n))<0.05) return String(Math.round(n));
+  return n.toFixed(1);
+}
+function fmtSignedBp(x){
+  if(x===null||x===undefined||x!==x) return "—";
+  var n=Math.round(x*10)/10;
+  var body=Math.abs(n-Math.round(n))<0.05 ? String(Math.abs(Math.round(n))) : Math.abs(n).toFixed(1);
+  return (n>0?"+":n<0?"−":"")+body+"bp";
 }
 function fmtNum(v,unit){
   if(v===null||v===undefined) return "—";
@@ -243,11 +271,13 @@ D.kpis.forEach(function(k){
   function d(x){
     if(x===null||x===undefined) return '<span>—</span>';
     var cls = x>0?"up":x<0?"down":"";
-    var s = k.is_rate ? (x>0?"+":"")+x.toFixed(2)+"pp" : (x>0?"+":"")+x.toFixed(1)+"%";
+    var s = k.chg_unit==="bp" ? fmtSignedBp(x)
+          : k.is_rate ? (x>0?"+":"")+x.toFixed(2)+"pp" : (x>0?"+":"")+x.toFixed(1)+"%";
     return '<span class="'+cls+'">'+s+'</span>';
   }
   var unit = k.unit==="%" ? "%" : (k.unit?'<span class="k-unit">'+esc(k.unit)+'</span>':"");
   var val = k.unit==="%" ? k.value.toFixed(2)
+          : k.unit==="bp" ? fmtBp(k.value)
           : k.value>=1000 ? k.value.toLocaleString("en-US",{maximumFractionDigits:0})
           : k.value.toFixed(2);
   kh += '<div class="kpi"><div class="k-name">'+esc(k.name)+'</div>'
@@ -272,7 +302,7 @@ function Chart(box, panel){
   function dashOf(l){ return DASH.indexOf(l)>=0; }
   var hidden={};
   (panel.hidden||[]).forEach(function(l){ hidden[l]=true; });
-  var FULL_RANGE={erp:1, erp_ratio:1, gpu:1, fms:1, infexp:1};
+  var FULL_RANGE={erp:1, erp_ratio:1, gpu:1, fms:1, infexp:1, credit:1};
   var days = FULL_RANGE[panel.key] ? 0 : 1825;
   var svgNS="http://www.w3.org/2000/svg";
   var svg=document.createElementNS(svgNS,"svg");
@@ -353,12 +383,16 @@ function Chart(box, panel){
     });
     labels.forEach(function(l,li){
       if(hidden[l]) return;
-      // 缺测点跳过但不断笔：周末/假日没报价的序列（跨资产图里的股指、黄金）不会被切成虚线
-      var d="", pen=false;
+      // 缺测点默认跳过但不断笔：周末/假日没报价的序列（跨资产图里的股指、黄金）不会被切成虚线。
+      // gapBreak（信用利差）按日历间隔断开，避免两笔稀薄成交被画成一条连续估值。
+      var d="", pen=false, prevI=null;
       for(var i=s.i0;i<s.i1;i++){
         var x=val(l,i);
         if(x===null||(panel.log&&x<=0)) continue;
+        if(panel.gapBreak && prevI!==null &&
+           (dayNum(data.dates[i])-dayNum(data.dates[prevI]))>panel.gapBreak) pen=false;
         d += (pen?"L":"M")+X(i).toFixed(1)+" "+Y(x).toFixed(1)+" "; pen=true;
+        prevI=i;
       }
       g+='<path d="'+d+'" fill="none" stroke="'+colorOf(l,li)
         +'" stroke-width="'+(dashOf(l)?1.5:1.8)+'"'
@@ -410,19 +444,84 @@ function Chart(box, panel){
           isHidden:function(l){return !!hidden[l];}, labels:labels};
 }
 
+function sheetHtml(s){
+  if(!s) return "";
+  var b=s.benchmark, bench="";
+  if(b && b.bp!==null && b.bp!==undefined){
+    bench='<div class="bench"><b>基准 · '+esc(b.en||b.name)+'</b> '
+      +'<span class="tnum">'+fmtBp(b.bp)+' bp</span>'
+      +' · 截至 '+esc(b.as_of)
+      +(b.chg_1w===null||b.chg_1w===undefined?"":" · 1周 "+fmtSignedBp(b.chg_1w))
+      +(b.chg_1m===null||b.chg_1m===undefined?"":" · 1月 "+fmtSignedBp(b.chg_1m))
+      +(b.pd_rn===null||b.pd_rn===undefined?"":" · 风险中性 PD "+Number(b.pd_rn).toFixed(1)+"%")
+      +(b.prints?" · "+b.prints+" 笔":"")
+      +'<div class="xnote">当日 5 年期成交的中位数，不是收盘估值，也不是做市商报价。</div></div>';
+  }
+  var body=(s.rows||[]).map(function(r){
+    var extra="";
+    if(r.en && r.en!==r.name) extra+='<span class="xen">'+esc(r.en)+'</span>';
+    if(r.basis==="upfront") extra+='<span class="xen">预付点隐含的运行利差，不是直接报出的点差</span>';
+    if(r.prints_5y===1) extra+='<span class="xen">仅 1 笔 5 年期成交</span>';
+    if(r.alt) extra+='<span class="xen">页面另有 '+fmtBp(r.alt.bp)+' bp（'+esc(r.alt.as_of)+'）</span>';
+    var pd=(r.pd_rn===null||r.pd_rn===undefined)?"—":Number(r.pd_rn).toFixed(1)+"%";
+    var prints=(r.prints_5y===null||r.prints_5y===undefined)?"—":String(r.prints_5y);
+    var when=esc(r.as_of)+(r.stale?' <b class="down">⚠ '+r.age_days+' 天前</b>':"");
+    function cell(x){
+      if(x===null||x===undefined) return "—";
+      var cls=x>0?"up":x<0?"down":"";
+      return '<span class="'+cls+'">'+fmtSignedBp(x)+'</span>';
+    }
+    return '<tr'+(r.stale?' class="stale"':'')+'><td><b>'+esc(r.name)+'</b>'+extra+'</td>'
+      +'<td><span class="tag">'+esc(r.group)+'</span></td>'
+      +'<td class="num">'+fmtBp(r.bp)+'</td>'
+      +'<td class="num">'+cell(r.chg_1w)+'</td>'
+      +'<td class="num">'+cell(r.chg_1m)+'</td>'
+      +'<td class="num">'+pd+'</td>'
+      +'<td class="num">'+prints+'</td>'
+      +'<td class="tnum">'+when+'</td>'
+      +'<td>'+esc(r.source)+'</td></tr>';
+  }).join("");
+  var table=body?('<div class="sheetwrap"><table class="sheet"><thead><tr>'
+    +'<th>名称</th><th>分组</th><th class="num">5Y CDS</th><th class="num">1周</th>'
+    +'<th class="num">1月</th><th class="num">风险中性 PD</th><th class="num">当日 5Y 笔数</th>'
+    +'<th>截至</th><th>来源</th></tr></thead><tbody>'+body+'</tbody></table></div>'):"";
+  var cov=(s.coverage||[]).map(function(c){
+    return '<h3>'+esc(c.group)+'</h3><p class="xnote">'+esc(c.text)+'</p>';
+  }).join("");
+  var note=s.note?'<p class="xnote">'+esc(s.note)+'</p>':"";
+  return bench+table+(cov?'<div class="cov"><h3>没有公开 5Y CDS 成交的名字</h3>'+cov+'</div>':"")+note;
+}
+
 var host=document.getElementById("panels"), charts=[];
 Object.keys(D.panels).forEach(function(key){
   var p=D.panels[key]; p.key=key;
-  if(!p.data.dates.length) return;
+  var hasChart=p.data && p.data.dates && p.data.dates.length && Object.keys(p.data.series||{}).length;
+  var hasSheet=p.sheet && ((p.sheet.rows && p.sheet.rows.length) || (p.sheet.coverage && p.sheet.coverage.length) || p.sheet.benchmark);
+  if(!hasChart && !hasSheet) return;
+  var spanTxt="";
+  if(hasChart){
+    spanTxt=esc(p.freq)+' · 单位：'+esc(p.unit)+' · '+esc(p.data.dates[0])+' → '
+      +esc(p.data.dates[p.data.dates.length-1])+'（'+p.data.dates.length+' 点）';
+  } else {
+    spanTxt=esc(p.freq||"")+(p.unit?' · 单位：'+esc(p.unit):"");
+  }
   var card=document.createElement("div"); card.className="card";
   card.innerHTML='<div class="card-top"><div><h2>'+esc(p.title)+'</h2>'
     +'<p class="desc">'+esc(p.sub)+'</p></div><div class="ranges"></div></div>'
     +'<div class="legend"></div><div class="chartbox"></div>'
+    +'<div class="sheet"></div>'
     +'<div class="xsec"></div>'
-    +'<div class="src"><span>来源：'+esc(p.source)+'</span><span>'+esc(p.freq)
-    +' · 单位：'+esc(p.unit)+' · '+esc(p.data.dates[0])+' → '
-    +esc(p.data.dates[p.data.dates.length-1])+'（'+p.data.dates.length+' 点）</span></div>';
+    +'<div class="src"><span>来源：'+esc(p.source)+'</span><span>'+spanTxt+'</span></div>';
   host.appendChild(card);
+  if(p.sheet) card.querySelector(".sheet").innerHTML=sheetHtml(p.sheet);
+  else card.querySelector(".sheet").remove();
+  if(!hasChart){
+    card.querySelector(".ranges").remove();
+    card.querySelector(".legend").remove();
+    card.querySelector(".chartbox").remove();
+    var xs0=card.querySelector(".xsec"); if(xs0) xs0.remove();
+    return;
+  }
   var ch=Chart(card.querySelector(".chartbox"), p);
   var rbox=card.querySelector(".ranges");
   var span=(new Date(p.data.dates[p.data.dates.length-1])-new Date(p.data.dates[0]))/864e5;

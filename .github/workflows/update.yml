@@ -70,6 +70,8 @@ jobs:
           echo "monthly=$MONTHLY" >> "$GITHUB_OUTPUT"
 
       # 单一数据源挂掉不能拖垮整轮：先尽力抓、尽力提交，最后一步再把失败暴露出来。
+      # AI 产业链信用利差在 fetch_all.py 里，和上面各类一起抓。
+      # 这一类失败只警告并保留上次 CSV，不把本步或最后的汇报打成失败。
       - name: 抓取各类数据
         id: fetch
         continue-on-error: true

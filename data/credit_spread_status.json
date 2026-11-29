@@ -1,0 +1,105 @@
+{
+  "ok": true,
+  "degraded": false,
+  "warning": "",
+  "warnings": [],
+  "published_at": "2026-11-28T07:32:53",
+  "fetched_at": "2026-11-29T04:41:39+00:00",
+  "on_board": [
+    "oracle",
+    "meta",
+    "amazon",
+    "alphabet",
+    "microsoft",
+    "broadcom",
+    "nvidia",
+    "amd",
+    "intel",
+    "dell",
+    "coreweave"
+  ],
+  "failed_slugs": [],
+  "sitemap_fallback": false,
+  "upfront": [
+    "coreweave"
+  ],
+  "board": {
+    "oracle": {
+      "bp": 365.0,
+      "as_of": "2026-11-24",
+      "prints_5y": 3.0,
+      "chg_1w": 70.0,
+      "chg_1m": 51.0
+    },
+    "meta": {
+      "bp": 114.0,
+      "as_of": "2026-11-23",
+      "prints_5y": 2.0,
+      "chg_1w": 6.0,
+      "chg_1m": -10.0
+    },
+    "amazon": {
+      "bp": 99.0,
+      "as_of": "2026-11-25",
+      "prints_5y": 1.0,
+      "chg_1w": 6.0,
+      "chg_1m": 20.0
+    },
+    "alphabet": {
+      "bp": 86.0,
+      "as_of": "2026-11-27",
+      "prints_5y": 1.0,
+      "chg_1w": -9.0,
+      "chg_1m": 2.0
+    },
+    "microsoft": {
+      "bp": 52.0,
+      "as_of": "2026-11-24",
+      "prints_5y": 2.0,
+      "chg_1w": -2.0,
+      "chg_1m": -4.0
+    },
+    "broadcom": {
+      "bp": 190.0,
+      "as_of": "2026-11-24",
+      "prints_5y": 1.0,
+      "chg_1w": -2.0,
+      "chg_1m": 20.0
+    },
+    "nvidia": {
+      "bp": 148.0,
+      "as_of": "2026-11-25",
+      "prints_5y": 5.0,
+      "chg_1w": 27.0,
+      "chg_1m": 20.0
+    },
+    "amd": {
+      "bp": 158.0,
+      "as_of": "2026-11-25",
+      "prints_5y": 1.0,
+      "chg_1w": 24.0,
+      "chg_1m": 48.0
+    },
+    "intel": {
+      "bp": 147.0,
+      "as_of": "2026-11-04",
+      "prints_5y": 1.0,
+      "chg_1w": 49.0,
+      "chg_1m": 60.0
+    },
+    "dell": {
+      "bp": 72.0,
+      "as_of": "2026-11-26",
+      "prints_5y": 1.0,
+      "chg_1w": 0.0,
+      "chg_1m": -18.0
+    },
+    "coreweave": {
+      "bp": 1320.0,
+      "as_of": "2026-11-24",
+      "prints_5y": 1.0,
+      "chg_1w": 373.0,
+      "chg_1m": 202.0
+    }
+  }
+}
