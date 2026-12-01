@@ -125,12 +125,14 @@ date,slug,name,name_cn,group,kind,cds_5y_bp,prints,prints_scope,source
 2025-03-04,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,51.2,709,5y,irates.today/cftc-cdx-ig
 2025-03-05,amazon,Amazon,亚马逊,云与超大规模,single,24,5,all_tenors,irates.today/sec-tape
 2025-03-05,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,50.2,439,5y,irates.today/cftc-cdx-ig
+2025-03-05,ibm,ibm,ibm,其他/实验室,single,35.5,1,all_tenors,irates.today/sec-tape
 2025-03-05,intel,Intel,英特尔,芯片/硬件,single,77,3,all_tenors,irates.today/sec-tape
 2025-03-05,oracle,Oracle,甲骨文,云与超大规模,single,38,1,all_tenors,irates.today/sec-tape
 2025-03-06,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,51.4,531,5y,irates.today/cftc-cdx-ig
 2025-03-07,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,52.2,541,5y,irates.today/cftc-cdx-ig
 2025-03-10,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,53.6,592,5y,irates.today/cftc-cdx-ig
 2025-03-11,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,55.5,684,5y,irates.today/cftc-cdx-ig
+2025-03-11,ibm,ibm,ibm,其他/实验室,single,39,1,all_tenors,irates.today/sec-tape
 2025-03-12,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,54.9,551,5y,irates.today/cftc-cdx-ig
 2025-03-12,intel,Intel,英特尔,芯片/硬件,single,76,1,all_tenors,irates.today/sec-tape
 2025-03-13,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,57,562,5y,irates.today/cftc-cdx-ig
@@ -149,6 +151,7 @@ date,slug,name,name_cn,group,kind,cds_5y_bp,prints,prints_scope,source
 2025-03-24,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,57.1,369,5y,irates.today/cftc-cdx-ig
 2025-03-25,broadcom,Broadcom,博通,芯片/硬件,single,46,10,all_tenors,irates.today/sec-tape
 2025-03-25,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,56.9,261,5y,irates.today/cftc-cdx-ig
+2025-03-25,ibm,ibm,ibm,其他/实验室,single,40,2,all_tenors,irates.today/sec-tape
 2025-03-26,amd,AMD,AMD,芯片/硬件,single,44,5,all_tenors,irates.today/sec-tape
 2025-03-26,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,57.8,323,5y,irates.today/cftc-cdx-ig
 2025-03-27,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,58.8,335,5y,irates.today/cftc-cdx-ig
@@ -173,6 +176,7 @@ date,slug,name,name_cn,group,kind,cds_5y_bp,prints,prints_scope,source
 2025-04-09,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,81.3,1022,5y,irates.today/cftc-cdx-ig
 2025-04-10,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,72.5,665,5y,irates.today/cftc-cdx-ig
 2025-04-10,dell,Dell,戴尔,芯片/硬件,single,104,6,all_tenors,irates.today/sec-tape
+2025-04-10,ibm,ibm,ibm,其他/实验室,single,44.5,1,all_tenors,irates.today/sec-tape
 2025-04-11,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,74.6,494,5y,irates.today/cftc-cdx-ig
 2025-04-14,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,70.3,493,5y,irates.today/cftc-cdx-ig
 2025-04-15,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,70.1,337,5y,irates.today/cftc-cdx-ig
@@ -231,6 +235,7 @@ date,slug,name,name_cn,group,kind,cds_5y_bp,prints,prints_scope,source
 2025-06-05,intel,Intel,英特尔,芯片/硬件,single,72.5,1,all_tenors,irates.today/sec-tape
 2025-06-06,broadcom,Broadcom,博通,芯片/硬件,single,36.5,2,all_tenors,irates.today/sec-tape
 2025-06-06,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,54.2,234,5y,irates.today/cftc-cdx-ig
+2025-06-06,ibm,ibm,ibm,其他/实验室,single,36.5,1,all_tenors,irates.today/sec-tape
 2025-06-09,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,53.8,181,5y,irates.today/cftc-cdx-ig
 2025-06-10,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,53.5,184,5y,irates.today/cftc-cdx-ig
 2025-06-11,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,52.9,295,5y,irates.today/cftc-cdx-ig
@@ -272,6 +277,7 @@ date,slug,name,name_cn,group,kind,cds_5y_bp,prints,prints_scope,source
 2025-07-23,dell,Dell,戴尔,芯片/硬件,single,50,4,all_tenors,irates.today/sec-tape
 2025-07-24,amazon,Amazon,亚马逊,云与超大规模,single,25,1,all_tenors,irates.today/sec-tape
 2025-07-24,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,50.1,198,5y,irates.today/cftc-cdx-ig
+2025-07-24,ibm,ibm,ibm,其他/实验室,single,37,2,all_tenors,irates.today/sec-tape
 2025-07-25,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,50,178,5y,irates.today/cftc-cdx-ig
 2025-07-28,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,49.9,198,5y,irates.today/cftc-cdx-ig
 2025-07-29,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,50.3,217,5y,irates.today/cftc-cdx-ig
@@ -288,12 +294,14 @@ date,slug,name,name_cn,group,kind,cds_5y_bp,prints,prints_scope,source
 2025-08-06,dell,Dell,戴尔,芯片/硬件,single,57,1,all_tenors,irates.today/sec-tape
 2025-08-07,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,51.9,321,5y,irates.today/cftc-cdx-ig
 2025-08-07,dell,Dell,戴尔,芯片/硬件,single,57,4,all_tenors,irates.today/sec-tape
+2025-08-07,ibm,ibm,ibm,其他/实验室,single,37,2,all_tenors,irates.today/sec-tape
 2025-08-07,intel,Intel,英特尔,芯片/硬件,single,80,3,all_tenors,irates.today/sec-tape
 2025-08-08,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,51.3,199,5y,irates.today/cftc-cdx-ig
 2025-08-11,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,51.3,165,5y,irates.today/cftc-cdx-ig
 2025-08-11,intel,Intel,英特尔,芯片/硬件,single,71,1,all_tenors,irates.today/sec-tape
 2025-08-11,oracle,Oracle,甲骨文,云与超大规模,single,41,2,all_tenors,irates.today/sec-tape
 2025-08-12,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,50.6,310,5y,irates.today/cftc-cdx-ig
+2025-08-12,ibm,ibm,ibm,其他/实验室,single,37,1,all_tenors,irates.today/sec-tape
 2025-08-13,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,49.8,244,5y,irates.today/cftc-cdx-ig
 2025-08-14,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,50.1,229,5y,irates.today/cftc-cdx-ig
 2025-08-14,intel,Intel,英特尔,芯片/硬件,single,60,2,all_tenors,irates.today/sec-tape
@@ -313,6 +321,7 @@ date,slug,name,name_cn,group,kind,cds_5y_bp,prints,prints_scope,source
 2025-09-02,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,52,378,5y,irates.today/cftc-cdx-ig
 2025-09-03,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,51,218,5y,irates.today/cftc-cdx-ig
 2025-09-03,dell,Dell,戴尔,芯片/硬件,single,58,1,all_tenors,irates.today/sec-tape
+2025-09-03,ibm,ibm,ibm,其他/实验室,single,36.5,5,all_tenors,irates.today/sec-tape
 2025-09-03,oracle,Oracle,甲骨文,云与超大规模,single,46.5,1,all_tenors,irates.today/sec-tape
 2025-09-04,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,50.1,271,5y,irates.today/cftc-cdx-ig
 2025-09-05,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,50,328,5y,irates.today/cftc-cdx-ig
@@ -330,6 +339,7 @@ date,slug,name,name_cn,group,kind,cds_5y_bp,prints,prints_scope,source
 2025-09-15,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,47.1,255,5y,irates.today/cftc-cdx-ig
 2025-09-16,amazon,Amazon,亚马逊,云与超大规模,single,25,1,all_tenors,irates.today/sec-tape
 2025-09-16,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,47.5,224,5y,irates.today/cftc-cdx-ig
+2025-09-16,ibm,ibm,ibm,其他/实验室,single,35,2,all_tenors,irates.today/sec-tape
 2025-09-17,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,47.7,372,5y,irates.today/cftc-cdx-ig
 2025-09-18,broadcom,Broadcom,博通,芯片/硬件,single,31,6,all_tenors,irates.today/sec-tape
 2025-09-18,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,47.1,304,5y,irates.today/cftc-cdx-ig
@@ -338,12 +348,14 @@ date,slug,name,name_cn,group,kind,cds_5y_bp,prints,prints_scope,source
 2025-09-22,amazon,Amazon,亚马逊,云与超大规模,single,26.5,8,all_tenors,irates.today/sec-tape
 2025-09-22,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,51.7,719,5y,irates.today/cftc-cdx-ig
 2025-09-23,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,51.7,431,5y,irates.today/cftc-cdx-ig
+2025-09-23,ibm,ibm,ibm,其他/实验室,single,37,1,all_tenors,irates.today/sec-tape
 2025-09-23,oracle,Oracle,甲骨文,云与超大规模,single,46.2,4,all_tenors,irates.today/sec-tape
 2025-09-24,amazon,Amazon,亚马逊,云与超大规模,single,27,3,all_tenors,irates.today/sec-tape
 2025-09-24,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,52.5,304,5y,irates.today/cftc-cdx-ig
 2025-09-24,oracle,Oracle,甲骨文,云与超大规模,single,50,9,all_tenors,irates.today/sec-tape
 2025-09-25,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,53.4,348,5y,irates.today/cftc-cdx-ig
 2025-09-26,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,52.9,258,5y,irates.today/cftc-cdx-ig
+2025-09-26,ibm,ibm,ibm,其他/实验室,single,36.1,2,all_tenors,irates.today/sec-tape
 2025-09-29,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,52.3,206,5y,irates.today/cftc-cdx-ig
 2025-09-30,amazon,Amazon,亚马逊,云与超大规模,single,50.1,1,all_tenors,irates.today/sec-tape
 2025-09-30,amd,AMD,AMD,芯片/硬件,single,50.1,1,all_tenors,irates.today/sec-tape
@@ -351,6 +363,7 @@ date,slug,name,name_cn,group,kind,cds_5y_bp,prints,prints_scope,source
 2025-09-30,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,52.3,281,5y,irates.today/cftc-cdx-ig
 2025-09-30,coreweave,CoreWeave,CoreWeave,NeoCloud,single,359,1,all_tenors,irates.today/sec-tape
 2025-09-30,dell,Dell,戴尔,芯片/硬件,single,50.1,1,all_tenors,irates.today/sec-tape
+2025-09-30,ibm,ibm,ibm,其他/实验室,single,50.1,1,all_tenors,irates.today/sec-tape
 2025-09-30,intel,Intel,英特尔,芯片/硬件,single,50.1,1,all_tenors,irates.today/sec-tape
 2025-09-30,oracle,Oracle,甲骨文,云与超大规模,single,57,18,all_tenors,irates.today/sec-tape
 2025-10-01,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,52.2,263,5y,irates.today/cftc-cdx-ig
@@ -363,6 +376,7 @@ date,slug,name,name_cn,group,kind,cds_5y_bp,prints,prints_scope,source
 2025-10-06,broadcom,Broadcom,博通,芯片/硬件,single,53.7,1,all_tenors,irates.today/sec-tape
 2025-10-06,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,51.2,181,5y,irates.today/cftc-cdx-ig
 2025-10-06,dell,Dell,戴尔,芯片/硬件,single,53.7,1,all_tenors,irates.today/sec-tape
+2025-10-06,ibm,ibm,ibm,其他/实验室,single,53.7,1,all_tenors,irates.today/sec-tape
 2025-10-06,intel,Intel,英特尔,芯片/硬件,single,53.7,3,all_tenors,irates.today/sec-tape
 2025-10-06,oracle,Oracle,甲骨文,云与超大规模,single,53.7,1,all_tenors,irates.today/sec-tape
 2025-10-07,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,51.4,267,5y,irates.today/cftc-cdx-ig
@@ -400,6 +414,7 @@ date,slug,name,name_cn,group,kind,cds_5y_bp,prints,prints_scope,source
 2025-10-30,amazon,Amazon,亚马逊,云与超大规模,single,29.5,2,all_tenors,irates.today/sec-tape
 2025-10-30,amd,AMD,AMD,芯片/硬件,single,36,1,all_tenors,irates.today/sec-tape
 2025-10-30,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,51.7,377,5y,irates.today/cftc-cdx-ig
+2025-10-30,ibm,ibm,ibm,其他/实验室,single,39.5,2,all_tenors,irates.today/sec-tape
 2025-10-30,microsoft,Microsoft,微软,云与超大规模,single,27,4,all_tenors,irates.today/sec-tape
 2025-10-31,amazon,Amazon,亚马逊,云与超大规模,single,29,2,all_tenors,irates.today/sec-tape
 2025-10-31,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,52.4,352,5y,irates.today/cftc-cdx-ig
@@ -407,6 +422,7 @@ date,slug,name,name_cn,group,kind,cds_5y_bp,prints,prints_scope,source
 2025-11-03,amazon,Amazon,亚马逊,云与超大规模,single,29.5,5,all_tenors,irates.today/sec-tape
 2025-11-03,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,53.1,333,5y,irates.today/cftc-cdx-ig
 2025-11-03,coreweave,CoreWeave,CoreWeave,NeoCloud,single,716.8,1,all_tenors,irates.today/sec-tape
+2025-11-03,ibm,ibm,ibm,其他/实验室,single,42,3,all_tenors,irates.today/sec-tape
 2025-11-04,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,53.8,381,5y,irates.today/cftc-cdx-ig
 2025-11-05,amd,AMD,AMD,芯片/硬件,single,37.5,1,all_tenors,irates.today/sec-tape
 2025-11-05,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,53.1,299,5y,irates.today/cftc-cdx-ig
@@ -415,6 +431,7 @@ date,slug,name,name_cn,group,kind,cds_5y_bp,prints,prints_scope,source
 2025-11-06,amd,AMD,AMD,芯片/硬件,single,35.5,1,all_tenors,irates.today/sec-tape
 2025-11-06,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,53.5,315,5y,irates.today/cftc-cdx-ig
 2025-11-06,coreweave,CoreWeave,CoreWeave,NeoCloud,single,506.7,1,all_tenors,irates.today/sec-tape
+2025-11-06,ibm,ibm,ibm,其他/实验室,single,40,2,all_tenors,irates.today/sec-tape
 2025-11-06,oracle,Oracle,甲骨文,云与超大规模,single,86,2,all_tenors,irates.today/sec-tape
 2025-11-07,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,54.3,389,5y,irates.today/cftc-cdx-ig
 2025-11-07,intel,Intel,英特尔,芯片/硬件,single,65,1,all_tenors,irates.today/sec-tape
@@ -425,6 +442,7 @@ date,slug,name,name_cn,group,kind,cds_5y_bp,prints,prints_scope,source
 2025-11-12,dell,Dell,戴尔,芯片/硬件,single,63,1,all_tenors,irates.today/sec-tape
 2025-11-13,amazon,Amazon,亚马逊,云与超大规模,single,38,9,all_tenors,irates.today/sec-tape
 2025-11-13,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,53.4,464,5y,irates.today/cftc-cdx-ig
+2025-11-13,ibm,ibm,ibm,其他/实验室,single,44.5,3,all_tenors,irates.today/sec-tape
 2025-11-13,oracle,Oracle,甲骨文,云与超大规模,single,99,13,all_tenors,irates.today/sec-tape
 2025-11-14,amazon,Amazon,亚马逊,云与超大规模,single,38.5,1,all_tenors,irates.today/sec-tape
 2025-11-14,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,53.5,401,5y,irates.today/cftc-cdx-ig
@@ -456,6 +474,7 @@ date,slug,name,name_cn,group,kind,cds_5y_bp,prints,prints_scope,source
 2025-11-25,dell,Dell,戴尔,芯片/硬件,single,74,4,all_tenors,irates.today/sec-tape
 2025-11-25,oracle,Oracle,甲骨文,云与超大规模,single,125,10,all_tenors,irates.today/sec-tape
 2025-11-26,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,52,285,5y,irates.today/cftc-cdx-ig
+2025-11-26,ibm,ibm,ibm,其他/实验室,single,43.5,5,all_tenors,irates.today/sec-tape
 2025-11-28,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,51.3,122,5y,irates.today/cftc-cdx-ig
 2025-12-01,broadcom,Broadcom,博通,芯片/硬件,single,35.5,3,all_tenors,irates.today/sec-tape
 2025-12-01,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,51.3,313,5y,irates.today/cftc-cdx-ig
@@ -463,6 +482,7 @@ date,slug,name,name_cn,group,kind,cds_5y_bp,prints,prints_scope,source
 2025-12-01,oracle,Oracle,甲骨文,云与超大规模,single,125,5,all_tenors,irates.today/sec-tape
 2025-12-02,broadcom,Broadcom,博通,芯片/硬件,single,35.5,1,all_tenors,irates.today/sec-tape
 2025-12-02,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,51,282,5y,irates.today/cftc-cdx-ig
+2025-12-02,ibm,ibm,ibm,其他/实验室,single,41,3,all_tenors,irates.today/sec-tape
 2025-12-02,oracle,Oracle,甲骨文,云与超大规模,single,128,8,all_tenors,irates.today/sec-tape
 2025-12-03,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,51,273,5y,irates.today/cftc-cdx-ig
 2025-12-04,amd,AMD,AMD,芯片/硬件,single,39.5,3,all_tenors,irates.today/sec-tape
@@ -575,6 +595,7 @@ date,slug,name,name_cn,group,kind,cds_5y_bp,prints,prints_scope,source
 2026-02-03,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,49.6,457,5y,irates.today/cftc-cdx-ig
 2026-02-03,coreweave,CoreWeave,CoreWeave,NeoCloud,single,581.2,1,all_tenors,irates.today/sec-tape
 2026-02-03,dell,Dell,戴尔,芯片/硬件,single,71.5,2,all_tenors,irates.today/sec-tape
+2026-02-03,ibm,ibm,ibm,其他/实验室,single,35.5,2,all_tenors,irates.today/sec-tape
 2026-02-04,amd,AMD,AMD,芯片/硬件,single,40,3,all_tenors,irates.today/sec-tape
 2026-02-04,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,50,548,5y,irates.today/cftc-cdx-ig
 2026-02-04,coreweave,CoreWeave,CoreWeave,NeoCloud,single,611.9,6,all_tenors,irates.today/sec-tape
@@ -583,6 +604,7 @@ date,slug,name,name_cn,group,kind,cds_5y_bp,prints,prints_scope,source
 2026-02-05,amd,AMD,AMD,芯片/硬件,single,40.8,4,all_tenors,irates.today/sec-tape
 2026-02-05,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,51.1,691,5y,irates.today/cftc-cdx-ig
 2026-02-05,coreweave,CoreWeave,CoreWeave,NeoCloud,single,643.4,8,all_tenors,irates.today/sec-tape
+2026-02-05,ibm,ibm,ibm,其他/实验室,single,38,2,all_tenors,irates.today/sec-tape
 2026-02-05,oracle,Oracle,甲骨文,云与超大规模,single,150,12,all_tenors,irates.today/sec-tape
 2026-02-06,amazon,Amazon,亚马逊,云与超大规模,single,41.5,1,all_tenors,irates.today/sec-tape
 2026-02-06,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,50.9,437,5y,irates.today/cftc-cdx-ig
@@ -591,6 +613,7 @@ date,slug,name,name_cn,group,kind,cds_5y_bp,prints,prints_scope,source
 2026-02-09,amazon,Amazon,亚马逊,云与超大规模,single,42,3,all_tenors,irates.today/sec-tape
 2026-02-09,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,50,285,5y,irates.today/cftc-cdx-ig
 2026-02-09,coreweave,CoreWeave,CoreWeave,NeoCloud,single,593.5,3,all_tenors,irates.today/sec-tape
+2026-02-09,ibm,ibm,ibm,其他/实验室,single,36.5,1,all_tenors,irates.today/sec-tape
 2026-02-09,microsoft,Microsoft,微软,云与超大规模,single,36,5,all_tenors,irates.today/sec-tape
 2026-02-10,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,50.2,285,5y,irates.today/cftc-cdx-ig
 2026-02-10,oracle,Oracle,甲骨文,云与超大规模,single,151.5,4,all_tenors,irates.today/sec-tape
@@ -598,6 +621,7 @@ date,slug,name,name_cn,group,kind,cds_5y_bp,prints,prints_scope,source
 2026-02-11,oracle,Oracle,甲骨文,云与超大规模,single,153.5,2,all_tenors,irates.today/sec-tape
 2026-02-12,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,51.2,485,5y,irates.today/cftc-cdx-ig
 2026-02-12,coreweave,CoreWeave,CoreWeave,NeoCloud,single,592.4,3,all_tenors,irates.today/sec-tape
+2026-02-12,ibm,ibm,ibm,其他/实验室,single,39,3,all_tenors,irates.today/sec-tape
 2026-02-12,oracle,Oracle,甲骨文,云与超大规模,single,153.5,8,all_tenors,irates.today/sec-tape
 2026-02-13,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,51.7,443,5y,irates.today/cftc-cdx-ig
 2026-02-17,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,52.8,517,5y,irates.today/cftc-cdx-ig
@@ -635,6 +659,7 @@ date,slug,name,name_cn,group,kind,cds_5y_bp,prints,prints_scope,source
 2026-03-04,amazon,Amazon,亚马逊,云与超大规模,single,47,4,all_tenors,irates.today/sec-tape
 2026-03-04,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,54,551,5y,irates.today/cftc-cdx-ig
 2026-03-04,coreweave,CoreWeave,CoreWeave,NeoCloud,single,577.7,1,all_tenors,irates.today/sec-tape
+2026-03-04,ibm,ibm,ibm,其他/实验室,single,47.5,1,all_tenors,irates.today/sec-tape
 2026-03-04,oracle,Oracle,甲骨文,云与超大规模,single,162.5,2,all_tenors,irates.today/sec-tape
 2026-03-05,broadcom,Broadcom,博通,芯片/硬件,single,39,1,all_tenors,irates.today/sec-tape
 2026-03-05,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,55.3,691,5y,irates.today/cftc-cdx-ig
@@ -658,8 +683,10 @@ date,slug,name,name_cn,group,kind,cds_5y_bp,prints,prints_scope,source
 2026-03-13,microsoft,Microsoft,微软,云与超大规模,single,43,1,all_tenors,irates.today/sec-tape
 2026-03-16,amazon,Amazon,亚马逊,云与超大规模,single,52,2,all_tenors,irates.today/sec-tape
 2026-03-16,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,59.5,510,5y,irates.today/cftc-cdx-ig
+2026-03-16,ibm,ibm,ibm,其他/实验室,single,50,2,all_tenors,irates.today/sec-tape
 2026-03-16,microsoft,Microsoft,微软,云与超大规模,single,38,2,all_tenors,irates.today/sec-tape
 2026-03-17,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,57.5,569,5y,irates.today/cftc-cdx-ig
+2026-03-17,ibm,ibm,ibm,其他/实验室,single,49.5,2,all_tenors,irates.today/sec-tape
 2026-03-17,intel,Intel,英特尔,芯片/硬件,single,72,1,all_tenors,irates.today/sec-tape
 2026-03-17,oracle,Oracle,甲骨文,云与超大规模,single,162,9,all_tenors,irates.today/sec-tape
 2026-03-18,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,58.5,796,5y,irates.today/cftc-cdx-ig
@@ -677,6 +704,7 @@ date,slug,name,name_cn,group,kind,cds_5y_bp,prints,prints_scope,source
 2026-03-23,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,63.2,725,5y,irates.today/cftc-cdx-ig
 2026-03-23,microsoft,Microsoft,微软,云与超大规模,single,37.6,4,all_tenors,irates.today/sec-tape
 2026-03-24,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,63,620,5y,irates.today/cftc-cdx-ig
+2026-03-24,ibm,ibm,ibm,其他/实验室,single,56,2,all_tenors,irates.today/sec-tape
 2026-03-25,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,61.7,448,5y,irates.today/cftc-cdx-ig
 2026-03-25,dell,Dell,戴尔,芯片/硬件,single,67,2,all_tenors,irates.today/sec-tape
 2026-03-25,oracle,Oracle,甲骨文,云与超大规模,single,176.7,5,all_tenors,irates.today/sec-tape
@@ -716,6 +744,7 @@ date,slug,name,name_cn,group,kind,cds_5y_bp,prints,prints_scope,source
 2026-04-13,dell,Dell,戴尔,芯片/硬件,single,61,2,all_tenors,irates.today/sec-tape
 2026-04-14,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,53.9,452,5y,irates.today/cftc-cdx-ig
 2026-04-14,coreweave,CoreWeave,CoreWeave,NeoCloud,single,1.2,4,all_tenors,irates.today/sec-tape
+2026-04-14,ibm,ibm,ibm,其他/实验室,single,51,1,all_tenors,irates.today/sec-tape
 2026-04-14,oracle,Oracle,甲骨文,云与超大规模,single,168,10,all_tenors,irates.today/sec-tape
 2026-04-15,alphabet,Alphabet,Alphabet,云与超大规模,single,47,2,all_tenors,irates.today/sec-tape
 2026-04-15,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,53.9,363,5y,irates.today/cftc-cdx-ig
@@ -763,6 +792,7 @@ date,slug,name,name_cn,group,kind,cds_5y_bp,prints,prints_scope,source
 2026-05-04,oracle,Oracle,甲骨文,云与超大规模,single,176,11,all_tenors,irates.today/sec-tape
 2026-05-05,broadcom,Broadcom,博通,芯片/硬件,single,42.5,2,all_tenors,irates.today/sec-tape
 2026-05-05,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,54,326,5y,irates.today/cftc-cdx-ig
+2026-05-05,ibm,ibm,ibm,其他/实验室,single,54.5,3,all_tenors,irates.today/sec-tape
 2026-05-05,meta,Meta,Meta,云与超大规模,single,69.8,3,all_tenors,irates.today/sec-tape
 2026-05-05,oracle,Oracle,甲骨文,云与超大规模,single,173,5,all_tenors,irates.today/sec-tape
 2026-05-06,broadcom,Broadcom,博通,芯片/硬件,single,40,2,all_tenors,irates.today/sec-tape
@@ -779,6 +809,7 @@ date,slug,name,name_cn,group,kind,cds_5y_bp,prints,prints_scope,source
 2026-05-08,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,52.9,203,5y,irates.today/cftc-cdx-ig
 2026-05-08,coreweave,CoreWeave,CoreWeave,NeoCloud,single,530.7,1,all_tenors,irates.today/sec-tape
 2026-05-08,dell,Dell,戴尔,芯片/硬件,single,55.5,4,all_tenors,irates.today/sec-tape
+2026-05-08,ibm,ibm,ibm,其他/实验室,single,52,1,all_tenors,irates.today/sec-tape
 2026-05-08,meta,Meta,Meta,云与超大规模,single,69.9,4,all_tenors,irates.today/sec-tape
 2026-05-11,amazon,Amazon,亚马逊,云与超大规模,single,52.5,2,all_tenors,irates.today/sec-tape
 2026-05-11,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,52.9,252,5y,irates.today/cftc-cdx-ig
@@ -804,9 +835,11 @@ date,slug,name,name_cn,group,kind,cds_5y_bp,prints,prints_scope,source
 2026-05-20,coreweave,CoreWeave,CoreWeave,NeoCloud,single,510.3,1,all_tenors,irates.today/sec-tape
 2026-05-20,oracle,Oracle,甲骨文,云与超大规模,single,168,5,all_tenors,irates.today/sec-tape
 2026-05-21,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,53.1,285,5y,irates.today/cftc-cdx-ig
+2026-05-21,ibm,ibm,ibm,其他/实验室,single,50,3,all_tenors,irates.today/sec-tape
 2026-05-22,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,52.4,147,5y,irates.today/cftc-cdx-ig
 2026-05-26,amazon,Amazon,亚马逊,云与超大规模,single,51,1,all_tenors,irates.today/sec-tape
 2026-05-26,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,51.8,225,5y,irates.today/cftc-cdx-ig
+2026-05-26,ibm,ibm,ibm,其他/实验室,single,49,1,all_tenors,irates.today/sec-tape
 2026-05-26,meta,Meta,Meta,云与超大规模,single,72,1,all_tenors,irates.today/sec-tape
 2026-05-26,microsoft,Microsoft,微软,云与超大规模,single,40.5,1,all_tenors,irates.today/sec-tape
 2026-05-26,oracle,Oracle,甲骨文,云与超大规模,single,163,2,all_tenors,irates.today/sec-tape
@@ -845,6 +878,7 @@ date,slug,name,name_cn,group,kind,cds_5y_bp,prints,prints_scope,source
 2026-06-10,intel,Intel,英特尔,芯片/硬件,single,64,2,all_tenors,irates.today/sec-tape
 2026-06-10,meta,Meta,Meta,云与超大规模,single,73,5,all_tenors,irates.today/sec-tape
 2026-06-11,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,51.6,407,5y,irates.today/cftc-cdx-ig
+2026-06-11,ibm,ibm,ibm,其他/实验室,single,46.5,2,all_tenors,irates.today/sec-tape
 2026-06-11,intel,Intel,英特尔,芯片/硬件,single,63.5,6,all_tenors,irates.today/sec-tape
 2026-06-11,oracle,Oracle,甲骨文,云与超大规模,single,158,6,all_tenors,irates.today/sec-tape
 2026-06-12,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,50.7,263,5y,irates.today/cftc-cdx-ig
@@ -862,6 +896,7 @@ date,slug,name,name_cn,group,kind,cds_5y_bp,prints,prints_scope,source
 2026-06-17,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,50.5,404,5y,irates.today/cftc-cdx-ig
 2026-06-17,microsoft,Microsoft,微软,云与超大规模,single,39,1,all_tenors,irates.today/sec-tape
 2026-06-18,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,50.3,315,5y,irates.today/cftc-cdx-ig
+2026-06-18,ibm,ibm,ibm,其他/实验室,single,47.5,1,all_tenors,irates.today/sec-tape
 2026-06-22,amd,AMD,AMD,芯片/硬件,single,42,6,all_tenors,irates.today/sec-tape
 2026-06-22,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,50.3,232,5y,irates.today/cftc-cdx-ig
 2026-06-22,coreweave,CoreWeave,CoreWeave,NeoCloud,single,531.3,1,all_tenors,irates.today/sec-tape
@@ -885,9 +920,11 @@ date,slug,name,name_cn,group,kind,cds_5y_bp,prints,prints_scope,source
 2026-06-26,amd,AMD,AMD,芯片/硬件,single,47,5,all_tenors,irates.today/sec-tape
 2026-06-26,broadcom,Broadcom,博通,芯片/硬件,single,65,6,all_tenors,irates.today/sec-tape
 2026-06-26,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,51.3,262,5y,irates.today/cftc-cdx-ig
+2026-06-26,ibm,ibm,ibm,其他/实验室,single,53,4,all_tenors,irates.today/sec-tape
 2026-06-26,meta,Meta,Meta,云与超大规模,single,72,7,all_tenors,irates.today/sec-tape
 2026-06-29,amd,AMD,AMD,芯片/硬件,single,43.2,6,all_tenors,irates.today/sec-tape
 2026-06-29,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,50.9,228,5y,irates.today/cftc-cdx-ig
+2026-06-29,ibm,ibm,ibm,其他/实验室,single,52,5,all_tenors,irates.today/sec-tape
 2026-06-29,microsoft,Microsoft,微软,云与超大规模,single,41.5,5,all_tenors,irates.today/sec-tape
 2026-06-29,nvidia,Nvidia,英伟达,芯片/硬件,single,48,10,all_tenors,irates.today/sec-tape
 2026-06-30,amd,AMD,AMD,芯片/硬件,single,45.5,3,all_tenors,irates.today/sec-tape
@@ -904,6 +941,7 @@ date,slug,name,name_cn,group,kind,cds_5y_bp,prints,prints_scope,source
 2026-07-07,broadcom,Broadcom,博通,芯片/硬件,single,61,4,all_tenors,irates.today/sec-tape
 2026-07-07,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,50.3,289,5y,irates.today/cftc-cdx-ig
 2026-07-07,coreweave,CoreWeave,CoreWeave,NeoCloud,single,602.6,5,all_tenors,irates.today/sec-tape
+2026-07-07,ibm,ibm,ibm,其他/实验室,single,51,1,all_tenors,irates.today/sec-tape
 2026-07-08,amazon,Amazon,亚马逊,云与超大规模,single,57,4,all_tenors,irates.today/sec-tape
 2026-07-08,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,50.9,349,5y,irates.today/cftc-cdx-ig
 2026-07-08,dell,Dell,戴尔,芯片/硬件,single,59,3,all_tenors,irates.today/sec-tape
@@ -934,6 +972,7 @@ date,slug,name,name_cn,group,kind,cds_5y_bp,prints,prints_scope,source
 2026-07-14,broadcom,Broadcom,博通,芯片/硬件,single,81.5,8,all_tenors,irates.today/sec-tape
 2026-07-14,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,51.7,351,5y,irates.today/cftc-cdx-ig
 2026-07-14,coreweave,CoreWeave,CoreWeave,NeoCloud,single,617.1,2,all_tenors,irates.today/sec-tape
+2026-07-14,ibm,ibm,ibm,其他/实验室,single,60,4,all_tenors,irates.today/sec-tape
 2026-07-14,meta,Meta,Meta,云与超大规模,single,80.5,7,all_tenors,irates.today/sec-tape
 2026-07-14,oracle,Oracle,甲骨文,云与超大规模,single,187,8,all_tenors,irates.today/sec-tape
 2026-07-15,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,51.3,295,5y,irates.today/cftc-cdx-ig
@@ -964,6 +1003,7 @@ date,slug,name,name_cn,group,kind,cds_5y_bp,prints,prints_scope,source
 2026-07-22,amd,AMD,AMD,芯片/硬件,single,67.5,7,all_tenors,irates.today/sec-tape
 2026-07-22,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,52,243,5y,irates.today/cftc-cdx-ig
 2026-07-22,coreweave,CoreWeave,CoreWeave,NeoCloud,single,637.1,2,all_tenors,irates.today/sec-tape
+2026-07-22,ibm,ibm,ibm,其他/实验室,single,59.5,1,all_tenors,irates.today/sec-tape
 2026-07-22,meta,Meta,Meta,云与超大规模,single,80,3,all_tenors,irates.today/sec-tape
 2026-07-22,oracle,Oracle,甲骨文,云与超大规模,single,207,11,all_tenors,irates.today/sec-tape
 2026-07-23,alphabet,Alphabet,Alphabet,云与超大规模,single,64,4,all_tenors,irates.today/sec-tape
@@ -1018,12 +1058,14 @@ date,slug,name,name_cn,group,kind,cds_5y_bp,prints,prints_scope,source
 2026-08-03,broadcom,Broadcom,博通,芯片/硬件,single,90,6,all_tenors,irates.today/sec-tape
 2026-08-03,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,51.6,303,5y,irates.today/cftc-cdx-ig
 2026-08-03,dell,Dell,戴尔,芯片/硬件,single,69,5,all_tenors,irates.today/sec-tape
+2026-08-03,ibm,ibm,ibm,其他/实验室,single,63,3,all_tenors,irates.today/sec-tape
 2026-08-03,intel,Intel,英特尔,芯片/硬件,single,78.5,4,all_tenors,irates.today/sec-tape
 2026-08-03,nvidia,Nvidia,英伟达,芯片/硬件,single,70.5,2,all_tenors,irates.today/sec-tape
 2026-08-03,oracle,Oracle,甲骨文,云与超大规模,single,197.5,5,all_tenors,irates.today/sec-tape
 2026-08-04,amazon,Amazon,亚马逊,云与超大规模,single,56,5,all_tenors,irates.today/sec-tape
 2026-08-04,broadcom,Broadcom,博通,芯片/硬件,single,87,4,all_tenors,irates.today/sec-tape
 2026-08-04,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,50.7,318,5y,irates.today/cftc-cdx-ig
+2026-08-04,ibm,ibm,ibm,其他/实验室,single,62,2,all_tenors,irates.today/sec-tape
 2026-08-04,intel,Intel,英特尔,芯片/硬件,single,75.5,6,all_tenors,irates.today/sec-tape
 2026-08-04,nvidia,Nvidia,英伟达,芯片/硬件,single,66.5,10,all_tenors,irates.today/sec-tape
 2026-08-04,oracle,Oracle,甲骨文,云与超大规模,single,189,4,all_tenors,irates.today/sec-tape
@@ -1038,6 +1080,7 @@ date,slug,name,name_cn,group,kind,cds_5y_bp,prints,prints_scope,source
 2026-08-06,alphabet,Alphabet,Alphabet,云与超大规模,single,58,5,all_tenors,irates.today/sec-tape
 2026-08-06,amazon,Amazon,亚马逊,云与超大规模,single,57,6,all_tenors,irates.today/sec-tape
 2026-08-06,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,51.1,269,5y,irates.today/cftc-cdx-ig
+2026-08-06,ibm,ibm,ibm,其他/实验室,single,61.5,2,all_tenors,irates.today/sec-tape
 2026-08-06,nvidia,Nvidia,英伟达,芯片/硬件,single,74,6,all_tenors,irates.today/sec-tape
 2026-08-07,amazon,Amazon,亚马逊,云与超大规模,single,54.5,3,all_tenors,irates.today/sec-tape
 2026-08-07,broadcom,Broadcom,博通,芯片/硬件,single,92,6,all_tenors,irates.today/sec-tape
@@ -1055,6 +1098,7 @@ date,slug,name,name_cn,group,kind,cds_5y_bp,prints,prints_scope,source
 2026-08-11,amazon,Amazon,亚马逊,云与超大规模,single,55.5,7,all_tenors,irates.today/sec-tape
 2026-08-11,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,51.5,236,5y,irates.today/cftc-cdx-ig
 2026-08-11,coreweave,CoreWeave,CoreWeave,NeoCloud,single,735.7,1,all_tenors,irates.today/sec-tape
+2026-08-11,ibm,ibm,ibm,其他/实验室,single,61,3,all_tenors,irates.today/sec-tape
 2026-08-11,nvidia,Nvidia,英伟达,芯片/硬件,single,72,4,all_tenors,irates.today/sec-tape
 2026-08-11,oracle,Oracle,甲骨文,云与超大规模,single,197,3,all_tenors,irates.today/sec-tape
 2026-08-12,amazon,Amazon,亚马逊,云与超大规模,single,55,5,all_tenors,irates.today/sec-tape
@@ -1134,6 +1178,7 @@ date,slug,name,name_cn,group,kind,cds_5y_bp,prints,prints_scope,source
 2026-08-27,meta,Meta,Meta,云与超大规模,single,92.5,8,all_tenors,irates.today/sec-tape
 2026-08-28,amazon,Amazon,亚马逊,云与超大规模,single,65.5,5,all_tenors,irates.today/sec-tape
 2026-08-28,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,50.2,218,5y,irates.today/cftc-cdx-ig
+2026-08-28,ibm,ibm,ibm,其他/实验室,single,62,1,all_tenors,irates.today/sec-tape
 2026-08-28,microsoft,Microsoft,微软,云与超大规模,single,46,10,all_tenors,irates.today/sec-tape
 2026-08-31,alphabet,Alphabet,Alphabet,云与超大规模,single,61.5,3,all_tenors,irates.today/sec-tape
 2026-08-31,amazon,Amazon,亚马逊,云与超大规模,single,65.2,6,all_tenors,irates.today/sec-tape
@@ -1198,6 +1243,7 @@ date,slug,name,name_cn,group,kind,cds_5y_bp,prints,prints_scope,source
 2026-09-15,alphabet,Alphabet,Alphabet,云与超大规模,single,63.5,8,all_tenors,irates.today/sec-tape
 2026-09-15,amazon,Amazon,亚马逊,云与超大规模,single,65,17,all_tenors,irates.today/sec-tape
 2026-09-15,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,52.3,309,5y,irates.today/cftc-cdx-ig
+2026-09-15,ibm,ibm,ibm,其他/实验室,single,63.5,2,all_tenors,irates.today/sec-tape
 2026-09-15,intel,Intel,英特尔,芯片/硬件,single,75.5,5,all_tenors,irates.today/sec-tape
 2026-09-15,microsoft,Microsoft,微软,云与超大规模,single,48.4,9,all_tenors,irates.today/sec-tape
 2026-09-15,oracle,Oracle,甲骨文,云与超大规模,single,194.5,13,all_tenors,irates.today/sec-tape
@@ -1236,6 +1282,7 @@ date,slug,name,name_cn,group,kind,cds_5y_bp,prints,prints_scope,source
 2026-09-23,broadcom,Broadcom,博通,芯片/硬件,single,117,9,all_tenors,irates.today/sec-tape
 2026-09-23,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,56.9,493,5y,irates.today/cftc-cdx-ig
 2026-09-23,coreweave,CoreWeave,CoreWeave,NeoCloud,single,812.9,5,all_tenors,irates.today/sec-tape
+2026-09-23,ibm,ibm,ibm,其他/实验室,single,70,3,all_tenors,irates.today/sec-tape
 2026-09-23,nvidia,Nvidia,英伟达,芯片/硬件,single,85,8,all_tenors,irates.today/sec-tape
 2026-09-23,oracle,Oracle,甲骨文,云与超大规模,single,214.5,32,all_tenors,irates.today/sec-tape
 2026-09-24,alphabet,Alphabet,Alphabet,云与超大规模,single,71.5,2,all_tenors,irates.today/sec-tape
@@ -1286,15 +1333,18 @@ date,slug,name,name_cn,group,kind,cds_5y_bp,prints,prints_scope,source
 2026-10-05,amazon,Amazon,亚马逊,云与超大规模,single,71,4,all_tenors,irates.today/sec-tape
 2026-10-05,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,59.5,325,5y,irates.today/cftc-cdx-ig
 2026-10-05,coreweave,CoreWeave,CoreWeave,NeoCloud,single,830.8,7,all_tenors,irates.today/sec-tape
+2026-10-05,ibm,ibm,ibm,其他/实验室,single,71,3,all_tenors,irates.today/sec-tape
 2026-10-05,oracle,Oracle,甲骨文,云与超大规模,single,246.2,8,all_tenors,irates.today/sec-tape
 2026-10-06,broadcom,Broadcom,博通,芯片/硬件,single,120,2,all_tenors,irates.today/sec-tape
 2026-10-06,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,57.9,328,5y,irates.today/cftc-cdx-ig
 2026-10-06,coreweave,CoreWeave,CoreWeave,NeoCloud,single,816.9,3,all_tenors,irates.today/sec-tape
+2026-10-06,ibm,ibm,ibm,其他/实验室,single,69.5,1,all_tenors,irates.today/sec-tape
 2026-10-06,meta,Meta,Meta,云与超大规模,single,92.1,4,all_tenors,irates.today/sec-tape
 2026-10-06,microsoft,Microsoft,微软,云与超大规模,single,45,5,all_tenors,irates.today/sec-tape
 2026-10-07,broadcom,Broadcom,博通,芯片/硬件,single,133,6,all_tenors,irates.today/sec-tape
 2026-10-07,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,58.7,425,5y,irates.today/cftc-cdx-ig
 2026-10-07,dell,Dell,戴尔,芯片/硬件,single,68,2,all_tenors,irates.today/sec-tape
+2026-10-07,ibm,ibm,ibm,其他/实验室,single,69.5,1,all_tenors,irates.today/sec-tape
 2026-10-07,intel,Intel,英特尔,芯片/硬件,single,85,1,all_tenors,irates.today/sec-tape
 2026-10-07,meta,Meta,Meta,云与超大规模,single,100,5,all_tenors,irates.today/sec-tape
 2026-10-07,microsoft,Microsoft,微软,云与超大规模,single,50.5,2,all_tenors,irates.today/sec-tape
@@ -1304,12 +1354,14 @@ date,slug,name,name_cn,group,kind,cds_5y_bp,prints,prints_scope,source
 2026-10-09,amazon,Amazon,亚马逊,云与超大规模,single,72.5,5,all_tenors,irates.today/sec-tape
 2026-10-09,broadcom,Broadcom,博通,芯片/硬件,single,134.5,2,all_tenors,irates.today/sec-tape
 2026-10-09,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,58.3,299,5y,irates.today/cftc-cdx-ig
+2026-10-09,ibm,ibm,ibm,其他/实验室,single,69,1,all_tenors,irates.today/sec-tape
 2026-10-09,microsoft,Microsoft,微软,云与超大规模,single,50.8,2,all_tenors,irates.today/sec-tape
 2026-10-13,alphabet,Alphabet,Alphabet,云与超大规模,single,73,5,all_tenors,irates.today/sec-tape
 2026-10-13,amd,AMD,AMD,芯片/硬件,single,95.5,3,all_tenors,irates.today/sec-tape
 2026-10-13,broadcom,Broadcom,博通,芯片/硬件,single,137,9,all_tenors,irates.today/sec-tape
 2026-10-13,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,58.8,291,5y,irates.today/cftc-cdx-ig
 2026-10-13,coreweave,CoreWeave,CoreWeave,NeoCloud,single,963.1,3,all_tenors,irates.today/sec-tape
+2026-10-13,ibm,ibm,ibm,其他/实验室,single,68.5,5,all_tenors,irates.today/sec-tape
 2026-10-13,meta,Meta,Meta,云与超大规模,single,103,10,all_tenors,irates.today/sec-tape
 2026-10-13,oracle,Oracle,甲骨文,云与超大规模,single,264,6,all_tenors,irates.today/sec-tape
 2026-10-14,amazon,Amazon,亚马逊,云与超大规模,single,75,7,all_tenors,irates.today/sec-tape
@@ -1321,6 +1373,7 @@ date,slug,name,name_cn,group,kind,cds_5y_bp,prints,prints_scope,source
 2026-10-15,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,61.1,520,5y,irates.today/cftc-cdx-ig
 2026-10-15,coreweave,CoreWeave,CoreWeave,NeoCloud,single,1029.1,4,all_tenors,irates.today/sec-tape
 2026-10-15,dell,Dell,戴尔,芯片/硬件,single,73.5,5,all_tenors,irates.today/sec-tape
+2026-10-15,ibm,ibm,ibm,其他/实验室,single,70,1,all_tenors,irates.today/sec-tape
 2026-10-15,intel,Intel,英特尔,芯片/硬件,single,84,3,all_tenors,irates.today/sec-tape
 2026-10-15,nvidia,Nvidia,英伟达,芯片/硬件,single,91.6,5,all_tenors,irates.today/sec-tape
 2026-10-15,oracle,Oracle,甲骨文,云与超大规模,single,302,20,all_tenors,irates.today/sec-tape
@@ -1341,6 +1394,7 @@ date,slug,name,name_cn,group,kind,cds_5y_bp,prints,prints_scope,source
 2026-10-20,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,62.4,473,5y,irates.today/cftc-cdx-ig
 2026-10-20,coreweave,CoreWeave,CoreWeave,NeoCloud,single,1150.1,3,all_tenors,irates.today/sec-tape
 2026-10-20,dell,Dell,戴尔,芯片/硬件,single,82.5,4,all_tenors,irates.today/sec-tape
+2026-10-20,ibm,ibm,ibm,其他/实验室,single,74.5,1,all_tenors,irates.today/sec-tape
 2026-10-20,intel,Intel,英特尔,芯片/硬件,single,91.5,2,all_tenors,irates.today/sec-tape
 2026-10-20,meta,Meta,Meta,云与超大规模,single,111,4,all_tenors,irates.today/sec-tape
 2026-10-20,nvidia,Nvidia,英伟达,芯片/硬件,single,109.5,6,all_tenors,irates.today/sec-tape
@@ -1349,6 +1403,7 @@ date,slug,name,name_cn,group,kind,cds_5y_bp,prints,prints_scope,source
 2026-10-21,broadcom,Broadcom,博通,芯片/硬件,single,156,8,all_tenors,irates.today/sec-tape
 2026-10-21,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,61.6,367,5y,irates.today/cftc-cdx-ig
 2026-10-21,dell,Dell,戴尔,芯片/硬件,single,82.2,3,all_tenors,irates.today/sec-tape
+2026-10-21,ibm,ibm,ibm,其他/实验室,single,74,2,all_tenors,irates.today/sec-tape
 2026-10-21,intel,Intel,英特尔,芯片/硬件,single,91.5,7,all_tenors,irates.today/sec-tape
 2026-10-21,oracle,Oracle,甲骨文,云与超大规模,single,317.5,13,all_tenors,irates.today/sec-tape
 2026-10-22,alphabet,Alphabet,Alphabet,云与超大规模,single,79,20,all_tenors,irates.today/sec-tape
@@ -1395,6 +1450,7 @@ date,slug,name,name_cn,group,kind,cds_5y_bp,prints,prints_scope,source
 2026-10-29,broadcom,Broadcom,博通,芯片/硬件,single,175,6,all_tenors,irates.today/sec-tape
 2026-10-29,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,60.1,471,5y,irates.today/cftc-cdx-ig
 2026-10-29,dell,Dell,戴尔,芯片/硬件,single,82,3,all_tenors,irates.today/sec-tape
+2026-10-29,ibm,ibm,ibm,其他/实验室,single,73.5,3,all_tenors,irates.today/sec-tape
 2026-10-29,meta,Meta,Meta,云与超大规模,single,116,2,all_tenors,irates.today/sec-tape
 2026-10-29,nvidia,Nvidia,英伟达,芯片/硬件,single,126,12,all_tenors,irates.today/sec-tape
 2026-10-30,amd,AMD,AMD,芯片/硬件,single,143,4,all_tenors,irates.today/sec-tape
@@ -1471,6 +1527,7 @@ date,slug,name,name_cn,group,kind,cds_5y_bp,prints,prints_scope,source
 2026-11-18,broadcom,Broadcom,博通,芯片/硬件,single,180.5,9,all_tenors,irates.today/sec-tape
 2026-11-18,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,60.8,382,5y,irates.today/cftc-cdx-ig
 2026-11-18,coreweave,CoreWeave,CoreWeave,NeoCloud,single,1082,8,all_tenors,irates.today/sec-tape
+2026-11-18,ibm,ibm,ibm,其他/实验室,single,70.5,3,all_tenors,irates.today/sec-tape
 2026-11-18,nvidia,Nvidia,英伟达,芯片/硬件,single,121,4,all_tenors,irates.today/sec-tape
 2026-11-18,oracle,Oracle,甲骨文,云与超大规模,single,319,4,all_tenors,irates.today/sec-tape
 2026-11-19,alphabet,Alphabet,Alphabet,云与超大规模,single,91,7,all_tenors,irates.today/sec-tape
@@ -1511,4 +1568,7 @@ date,slug,name,name_cn,group,kind,cds_5y_bp,prints,prints_scope,source
 2026-11-27,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,61.8,205,5y,irates.today/cftc-cdx-ig
 2026-11-30,alphabet,Alphabet,Alphabet,云与超大规模,single,92.5,8,all_tenors,irates.today/sec-tape
 2026-11-30,amazon,Amazon,亚马逊,云与超大规模,single,93.5,6,all_tenors,irates.today/sec-tape
+2026-11-30,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,60.7,358,5y,irates.today/cftc-cdx-ig
 2026-11-30,oracle,Oracle,甲骨文,云与超大规模,single,361,10,all_tenors,irates.today/sec-tape
+2026-12-01,amazon,Amazon,亚马逊,云与超大规模,single,91,4,all_tenors,irates.today/sec-tape
+2026-12-01,ibm,ibm,ibm,其他/实验室,single,68,1,all_tenors,irates.today/sec-tape
