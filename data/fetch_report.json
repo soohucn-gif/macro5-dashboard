@@ -1,14 +1,14 @@
 {
-  "run_at_utc": "2026-11-30T08:16:52+00:00",
+  "run_at_utc": "2026-12-01T10:52:30+00:00",
   "full": false,
   "jobs": [
     {
       "job": "real_rates",
       "label": "实际利率期限结构",
       "ok": true,
-      "rows": 16212,
-      "added": 0,
-      "last_date": "2026-11-27"
+      "rows": 16213,
+      "added": 1,
+      "last_date": "2026-11-30"
     },
     {
       "job": "inflation_expectations",
@@ -22,42 +22,42 @@
       "job": "equity_indices",
       "label": "股指",
       "ok": true,
-      "rows": 14074,
-      "added": 0,
-      "last_date": "2026-11-27"
+      "rows": 14075,
+      "added": 1,
+      "last_date": "2026-11-30"
     },
     {
       "job": "gold",
       "label": "黄金",
       "ok": true,
-      "rows": 14748,
-      "added": 0,
-      "last_date": "2026-11-30",
+      "rows": 14749,
+      "added": 1,
+      "last_date": "2026-12-01",
       "source": "gold-api.com（备用）"
     },
     {
       "job": "bitcoin",
       "label": "比特币",
       "ok": true,
-      "rows": 4152,
-      "added": 0,
-      "last_date": "2026-11-30"
+      "rows": 4153,
+      "added": 1,
+      "last_date": "2026-12-01"
     },
     {
       "job": "gpu_rental",
       "label": "GPU租赁指数",
       "ok": true,
-      "rows": 693,
-      "added": 0,
-      "last_date": "2026-11-29"
+      "rows": 700,
+      "added": 7,
+      "last_date": "2026-11-30"
     },
     {
       "job": "erp_monthly",
       "label": "隐含股权风险溢价",
       "ok": true,
-      "rows": 219,
-      "added": 0,
-      "last_date": "2026-11-01"
+      "rows": 220,
+      "added": 1,
+      "last_date": "2026-12-01"
     },
     {
       "job": "erp_annual",
@@ -71,9 +71,9 @@
       "job": "credit_spreads",
       "label": "AI信用利差",
       "ok": true,
-      "rows": 1510,
-      "added": 0,
-      "last_date": "2026-11-27",
+      "rows": 1513,
+      "added": 3,
+      "last_date": "2026-11-30",
       "source": "单名汇总页没对上（GET failed after 2 tries: https://irates.today/names.html (HTTPError: HTTP Error 403: Forbidden)），5Y 笔数留空"
     }
   ]
