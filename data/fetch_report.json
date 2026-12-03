@@ -1,5 +1,5 @@
 {
-  "run_at_utc": "2026-12-03T15:08:27+00:00",
+  "run_at_utc": "2026-12-03T21:32:58+00:00",
   "full": false,
   "jobs": [
     {
@@ -7,7 +7,7 @@
       "label": "实际利率期限结构",
       "ok": true,
       "rows": 16215,
-      "added": 1,
+      "added": 0,
       "last_date": "2026-12-02"
     },
     {
@@ -15,7 +15,7 @@
       "label": "通胀预期",
       "ok": true,
       "rows": 588,
-      "added": 1,
+      "added": 0,
       "last_date": "2026-12-01"
     },
     {
@@ -23,7 +23,7 @@
       "label": "股指",
       "ok": true,
       "rows": 14077,
-      "added": 1,
+      "added": 0,
       "last_date": "2026-12-02"
     },
     {
@@ -31,7 +31,7 @@
       "label": "黄金",
       "ok": true,
       "rows": 14751,
-      "added": 1,
+      "added": 0,
       "last_date": "2026-12-03",
       "source": "gold-api.com（备用）"
     },
@@ -40,16 +40,16 @@
       "label": "比特币",
       "ok": true,
       "rows": 4155,
-      "added": 1,
+      "added": 0,
       "last_date": "2026-12-03"
     },
     {
       "job": "gpu_rental",
       "label": "GPU租赁指数",
       "ok": true,
-      "rows": 714,
-      "added": 0,
-      "last_date": "2026-12-02"
+      "rows": 721,
+      "added": 7,
+      "last_date": "2026-12-03"
     },
     {
       "job": "erp_monthly",
@@ -71,9 +71,9 @@
       "job": "credit_spreads",
       "label": "AI信用利差",
       "ok": true,
-      "rows": 1582,
-      "added": 1,
-      "last_date": "2026-12-02",
+      "rows": 1634,
+      "added": 52,
+      "last_date": "2026-12-03",
       "source": "单名汇总页没对上（GET failed after 2 tries: https://irates.today/names.html (HTTPError: HTTP Error 403: Forbidden)），5Y 笔数留空"
     }
   ]
