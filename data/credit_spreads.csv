@@ -1575,8 +1575,9 @@ date,slug,name,name_cn,group,kind,cds_5y_bp,prints,prints_scope,source
 2026-12-01,coreweave,CoreWeave,CoreWeave,NeoCloud,single,1167.3,5,all_tenors,irates.today/sec-tape
 2026-12-01,ibm,ibm,ibm,其他/实验室,single,68,2,all_tenors,irates.today/sec-tape
 2026-12-01,intel,Intel,英特尔,芯片/硬件,single,143,6,all_tenors,irates.today/sec-tape
-2026-12-02,alphabet,Alphabet,Alphabet,云与超大规模,single,91.5,4,all_tenors,irates.today/sec-tape
-2026-12-02,amazon,Amazon,亚马逊,云与超大规模,single,91.5,3,all_tenors,irates.today/sec-tape
-2026-12-02,coreweave,CoreWeave,CoreWeave,NeoCloud,single,1156.9,3,all_tenors,irates.today/sec-tape
-2026-12-02,intel,Intel,英特尔,芯片/硬件,single,143,3,all_tenors,irates.today/sec-tape
-2026-12-02,meta,Meta,Meta,云与超大规模,single,114,11,all_tenors,irates.today/sec-tape
+2026-12-02,alphabet,Alphabet,Alphabet,云与超大规模,single,91.5,5,all_tenors,irates.today/sec-tape
+2026-12-02,amazon,Amazon,亚马逊,云与超大规模,single,90.8,5,all_tenors,irates.today/sec-tape
+2026-12-02,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,59.2,367,5y,irates.today/cftc-cdx-ig
+2026-12-02,coreweave,CoreWeave,CoreWeave,NeoCloud,single,1172.9,4,all_tenors,irates.today/sec-tape
+2026-12-02,intel,Intel,英特尔,芯片/硬件,single,143,4,all_tenors,irates.today/sec-tape
+2026-12-02,meta,Meta,Meta,云与超大规模,single,114,14,all_tenors,irates.today/sec-tape
