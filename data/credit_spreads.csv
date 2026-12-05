@@ -1630,6 +1630,13 @@ date,slug,name,name_cn,group,kind,cds_5y_bp,prints,prints_scope,source
 2026-12-02,meta,Meta,Meta,云与超大规模,single,114,14,all_tenors,irates.today/sec-tape
 2026-12-02,southern-co,southern-co,southern-co,其他/实验室,single,47,2,all_tenors,irates.today/sec-tape
 2026-12-03,broadcom,Broadcom,博通,芯片/硬件,single,180,7,all_tenors,irates.today/sec-tape
+2026-12-03,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,58.8,328,5y,irates.today/cftc-cdx-ig
 2026-12-03,coreweave,CoreWeave,CoreWeave,NeoCloud,single,1114.4,2,all_tenors,irates.today/sec-tape
 2026-12-03,intel,Intel,英特尔,芯片/硬件,single,139,3,all_tenors,irates.today/sec-tape
 2026-12-03,southern-co,southern-co,southern-co,其他/实验室,single,30.2,9,all_tenors,irates.today/sec-tape
+2026-12-04,alphabet,Alphabet,Alphabet,云与超大规模,single,92.5,9,all_tenors,irates.today/sec-tape
+2026-12-04,amazon,Amazon,亚马逊,云与超大规模,single,91.5,1,all_tenors,irates.today/sec-tape
+2026-12-04,coreweave,CoreWeave,CoreWeave,NeoCloud,single,1207.8,5,all_tenors,irates.today/sec-tape
+2026-12-04,meta,Meta,Meta,云与超大规模,single,117,3,all_tenors,irates.today/sec-tape
+2026-12-04,nvidia,Nvidia,英伟达,芯片/硬件,single,137,5,all_tenors,irates.today/sec-tape
+2026-12-04,oracle,Oracle,甲骨文,云与超大规模,single,391.5,8,all_tenors,irates.today/sec-tape
