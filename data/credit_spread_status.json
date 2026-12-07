@@ -6,7 +6,7 @@
     "单名汇总页没对上（GET failed after 2 tries: https://irates.today/names.html (HTTPError: HTTP Error 403: Forbidden)），5Y 笔数留空"
   ],
   "published_at": "2026-12-05T07:30:55",
-  "fetched_at": "2026-12-06T07:28:25+00:00",
+  "fetched_at": "2026-12-07T03:28:00+00:00",
   "on_board": [
     "oracle",
     "meta",
