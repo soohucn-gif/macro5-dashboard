@@ -1,12 +1,10 @@
 {
   "ok": true,
   "degraded": false,
-  "warning": "单名汇总页没对上（GET failed after 2 tries: https://irates.today/names.html (HTTPError: HTTP Error 403: Forbidden)），5Y 笔数留空",
-  "warnings": [
-    "单名汇总页没对上（GET failed after 2 tries: https://irates.today/names.html (HTTPError: HTTP Error 403: Forbidden)），5Y 笔数留空"
-  ],
-  "published_at": "2026-12-05T07:30:55",
-  "fetched_at": "2026-12-07T08:03:56+00:00",
+  "warning": "",
+  "warnings": [],
+  "published_at": "2026-12-07T18:00:55",
+  "fetched_at": "2026-12-08T07:40:34+00:00",
   "on_board": [
     "oracle",
     "meta",
@@ -18,12 +16,98 @@
     "amd",
     "intel",
     "dell",
-    "ibm",
     "southern-co",
     "coreweave"
   ],
   "failed_slugs": [],
   "sitemap_fallback": false,
-  "upfront": [],
-  "board": {}
+  "upfront": [
+    "coreweave"
+  ],
+  "board": {
+    "oracle": {
+      "bp": 392.0,
+      "as_of": "2026-12-04",
+      "prints_5y": 2.0,
+      "chg_1w": 26.0,
+      "chg_1m": 86.0
+    },
+    "meta": {
+      "bp": 117.0,
+      "as_of": "2026-12-04",
+      "prints_5y": 1.0,
+      "chg_1w": 2.0,
+      "chg_1m": 3.0
+    },
+    "amazon": {
+      "bp": 92.0,
+      "as_of": "2026-12-04",
+      "prints_5y": 1.0,
+      "chg_1w": -8.0,
+      "chg_1m": -8.0
+    },
+    "alphabet": {
+      "bp": 92.0,
+      "as_of": "2026-12-04",
+      "prints_5y": 4.0,
+      "chg_1w": 6.0,
+      "chg_1m": 6.0
+    },
+    "microsoft": {
+      "bp": 52.0,
+      "as_of": "2026-11-24",
+      "prints_5y": 2.0,
+      "chg_1w": -2.0,
+      "chg_1m": -4.0
+    },
+    "broadcom": {
+      "bp": 180.0,
+      "as_of": "2026-12-03",
+      "prints_5y": 2.0,
+      "chg_1w": -10.0,
+      "chg_1m": -5.0
+    },
+    "nvidia": {
+      "bp": 137.0,
+      "as_of": "2026-12-04",
+      "prints_5y": 2.0,
+      "chg_1w": -11.0,
+      "chg_1m": 4.0
+    },
+    "amd": {
+      "bp": 158.0,
+      "as_of": "2026-11-25",
+      "prints_5y": 1.0,
+      "chg_1w": 24.0,
+      "chg_1m": 48.0
+    },
+    "intel": {
+      "bp": 139.0,
+      "as_of": "2026-12-03",
+      "prints_5y": 1.0,
+      "chg_1w": -8.0,
+      "chg_1m": -8.0
+    },
+    "dell": {
+      "bp": 72.0,
+      "as_of": "2026-11-26",
+      "prints_5y": 1.0,
+      "chg_1w": 0.0,
+      "chg_1m": -18.0
+    },
+    "southern-co": {
+      "bp": 30.0,
+      "as_of": "2026-12-03",
+      "prints_5y": 6.0,
+      "chg_1w": 14.0,
+      "chg_1m": 14.0
+    },
+    "coreweave": {
+      "bp": 1208.0,
+      "as_of": "2026-12-04",
+      "prints_5y": 4.0,
+      "chg_1w": -112.0,
+      "chg_1m": 100.0
+    }
+  }
 }
