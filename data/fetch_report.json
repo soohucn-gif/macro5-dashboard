@@ -1,14 +1,14 @@
 {
-  "run_at_utc": "2026-12-09T11:15:58+00:00",
+  "run_at_utc": "2026-12-10T10:22:41+00:00",
   "full": false,
   "jobs": [
     {
       "job": "real_rates",
       "label": "实际利率期限结构",
       "ok": true,
-      "rows": 16219,
-      "added": 0,
-      "last_date": "2026-12-08"
+      "rows": 16220,
+      "added": 1,
+      "last_date": "2026-12-09"
     },
     {
       "job": "inflation_expectations",
@@ -22,34 +22,31 @@
       "job": "equity_indices",
       "label": "股指",
       "ok": true,
-      "rows": 14081,
-      "added": 0,
-      "last_date": "2026-12-08"
+      "rows": 14082,
+      "added": 1,
+      "last_date": "2026-12-09"
     },
     {
-      "job": "gold",
+      "job": "fetch_gold",
       "label": "黄金",
-      "ok": true,
-      "rows": 14757,
-      "added": 0,
-      "last_date": "2026-12-09",
-      "source": "gold-api.com（备用）"
+      "ok": false,
+      "error": "RuntimeError: GET failed after 4 tries: https://api.gold-api.com/price/XAU (HTTPError: HTTP Error 404: Not Found)"
     },
     {
       "job": "bitcoin",
       "label": "比特币",
       "ok": true,
-      "rows": 4161,
-      "added": 0,
-      "last_date": "2026-12-09"
+      "rows": 4162,
+      "added": 1,
+      "last_date": "2026-12-10"
     },
     {
       "job": "gpu_rental",
       "label": "GPU租赁指数",
       "ok": true,
-      "rows": 756,
-      "added": 0,
-      "last_date": "2026-12-08"
+      "rows": 763,
+      "added": 7,
+      "last_date": "2026-12-09"
     },
     {
       "job": "erp_monthly",
@@ -71,9 +68,9 @@
       "job": "credit_spreads",
       "label": "AI信用利差",
       "ok": true,
-      "rows": 1647,
-      "added": 0,
-      "last_date": "2026-12-08",
+      "rows": 1652,
+      "added": 5,
+      "last_date": "2026-12-09",
       "source": "单名汇总页没对上（GET failed after 2 tries: https://irates.today/names.html (HTTPError: HTTP Error 403: Forbidden)），5Y 笔数留空"
     }
   ]
