@@ -1652,5 +1652,6 @@ date,slug,name,name_cn,group,kind,cds_5y_bp,prints,prints_scope,source
 2026-12-09,dell,Dell,戴尔,芯片/硬件,single,102.5,2,all_tenors,irates.today/sec-tape
 2026-12-09,meta,Meta,Meta,云与超大规模,single,102,5,all_tenors,irates.today/sec-tape
 2026-12-09,nvidia,Nvidia,英伟达,芯片/硬件,single,138.5,8,all_tenors,irates.today/sec-tape
+2026-12-10,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,59.7,510,5y,irates.today/cftc-cdx-ig
 2026-12-10,coreweave,CoreWeave,CoreWeave,NeoCloud,single,20.5,7,all_tenors,irates.today/sec-tape
 2026-12-10,meta,Meta,Meta,云与超大规模,single,108.2,7,all_tenors,irates.today/sec-tape
