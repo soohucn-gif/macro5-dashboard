@@ -1655,4 +1655,5 @@ date,slug,name,name_cn,group,kind,cds_5y_bp,prints,prints_scope,source
 2026-12-10,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,59.7,510,5y,irates.today/cftc-cdx-ig
 2026-12-10,coreweave,CoreWeave,CoreWeave,NeoCloud,single,1134.4,7,all_tenors,irates.today/sec-tape
 2026-12-10,meta,Meta,Meta,云与超大规模,single,108.2,7,all_tenors,irates.today/sec-tape
+2026-12-11,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,60.9,354,5y,irates.today/cftc-cdx-ig
 2026-12-11,meta,Meta,Meta,云与超大规模,single,104,6,all_tenors,irates.today/sec-tape
