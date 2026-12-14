@@ -1,5 +1,5 @@
 {
-  "run_at_utc": "2026-12-14T10:02:40+00:00",
+  "run_at_utc": "2026-12-14T14:03:08+00:00",
   "full": false,
   "jobs": [
     {
@@ -31,7 +31,7 @@
       "label": "黄金",
       "ok": true,
       "rows": 14761,
-      "added": 1,
+      "added": 0,
       "last_date": "2026-12-14",
       "source": "gold-api.com（备用）"
     },
@@ -40,7 +40,7 @@
       "label": "比特币",
       "ok": true,
       "rows": 4166,
-      "added": 1,
+      "added": 0,
       "last_date": "2026-12-14"
     },
     {
@@ -48,7 +48,7 @@
       "label": "GPU租赁指数",
       "ok": true,
       "rows": 791,
-      "added": 7,
+      "added": 0,
       "last_date": "2026-12-13"
     },
     {
