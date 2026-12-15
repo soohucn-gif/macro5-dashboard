@@ -241,3 +241,11 @@ month,kind,rank,item,item_cn,pct
 2026-10,contrarian,6,Short banks,,
 2026-10,tail_risk,6,Democratic sweep in US midterms,美国中期选举民主党全胜,5.0
 2026-10,contrarian,7,Short EM,,
+2026-11,contrarian,1,Long cash/gold / short stocks,,
+2026-11,tail_risk,1,AI bubble,AI 泡沫,34
+2026-11,contrarian,2,Long consumer / short health care,,
+2026-11,tail_risk,2,AI hyperscaler credit event,大型云服务商信用事件,31
+2026-11,contrarian,3,Long REITs / short banks,,
+2026-11,tail_risk,3,2nd wave of inflation,第二波通胀,14
+2026-11,contrarian,4,Long energy / short industrials,,
+2026-11,tail_risk,4,Disorderly rise in bond yields,债券收益率无序上行,13

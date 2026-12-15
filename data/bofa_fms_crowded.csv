@@ -74,3 +74,6 @@ month,rank,trade,trade_cn,pct
 2026-10,3,Long Magnificent 7,做多美股七巨头,16.0
 2026-10,4,Long US dollar,做多美元,5.0
 2026-10,5,Long global banks,做多全球银行股,3.0
+2026-11,1,Long global semiconductors,做多全球半导体,39
+2026-11,2,Short China stocks,做空中国股票,14
+2026-11,3,Long Magnificent 7,做多美股科技七巨头,12
