@@ -1661,3 +1661,6 @@ date,slug,name,name_cn,group,kind,cds_5y_bp,prints,prints_scope,source
 2026-12-14,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,61.1,329,5y,irates.today/cftc-cdx-ig
 2026-12-14,dell,Dell,戴尔,芯片/硬件,single,72.5,6,all_tenors,irates.today/sec-tape
 2026-12-15,alphabet,Alphabet,Alphabet,云与超大规模,single,90,3,all_tenors,irates.today/sec-tape
+2026-12-15,amazon,Amazon,亚马逊,云与超大规模,single,90,3,all_tenors,irates.today/sec-tape
+2026-12-15,coreweave,CoreWeave,CoreWeave,NeoCloud,single,1229.2,1,all_tenors,irates.today/sec-tape
+2026-12-15,ibm,ibm,ibm,其他/实验室,single,64,1,all_tenors,irates.today/sec-tape
