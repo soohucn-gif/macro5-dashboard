@@ -5,8 +5,8 @@
   "warnings": [
     "单名汇总页没对上（GET failed after 2 tries: https://irates.today/names.html (HTTPError: HTTP Error 403: Forbidden)），5Y 笔数留空"
   ],
-  "published_at": "2026-12-15T18:01:45",
-  "fetched_at": "2026-12-16T11:47:30+00:00",
+  "published_at": "2026-12-16T18:02:27",
+  "fetched_at": "2026-12-17T02:25:14+00:00",
   "on_board": [
     "oracle",
     "meta",
@@ -18,7 +18,6 @@
     "amd",
     "intel",
     "dell",
-    "ibm",
     "southern-co",
     "coreweave"
   ],
