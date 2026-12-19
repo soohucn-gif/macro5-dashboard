@@ -56,8 +56,19 @@ _ISO = re.compile(r"\d{4}-\d{2}-\d{2}")
 def _fred(sid):
     """FRED 序列 → [(date, float)]。同一轮里 T5YIE/T10YIE/T5YIFR 利率表和通胀表都要用，
     缓存住只下一次。"""
-    return http_get("https://fred.stlouisfed.org/graph/fredgraph.csv?id=" + sid,
-                    browser_ua=False, parse=lambda raw: parse_fred_csv(raw, sid))
+    from fred_table import parse_table
+    if not re.fullmatch(r"[A-Z0-9_]+", sid):
+        raise ValueError("Invalid FRED series")
+    try:
+        rows = http_get("https://fred.stlouisfed.org/graph/fredgraph.csv?id=" + sid,
+                        tries=1, timeout=12, browser_ua=False, parse=lambda raw: parse_fred_csv(raw, sid))
+        if rows:
+            return rows
+    except RuntimeError:
+        pass
+    print("FRED %s: using official data table" % sid, flush=True)
+    return http_get("https://fred.stlouisfed.org/data/" + sid, tries=2, timeout=35,
+                    browser_ua=False, parse=lambda raw: parse_table(raw, sid))
 
 
 def _zip(raw):
