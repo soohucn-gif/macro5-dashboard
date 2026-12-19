@@ -1,10 +1,12 @@
 {
   "ok": true,
   "degraded": false,
-  "warning": "",
-  "warnings": [],
+  "warning": "单名汇总页没对上（GET failed after 2 tries: https://irates.today/names.html (HTTPError: HTTP Error 403: Forbidden)），5Y 笔数留空",
+  "warnings": [
+    "单名汇总页没对上（GET failed after 2 tries: https://irates.today/names.html (HTTPError: HTTP Error 403: Forbidden)），5Y 笔数留空"
+  ],
   "published_at": "2026-12-18T18:04:43",
-  "fetched_at": "2026-12-19T03:46:31+00:00",
+  "fetched_at": "2026-12-19T05:10:52+00:00",
   "on_board": [
     "oracle",
     "meta",
@@ -22,100 +24,6 @@
   ],
   "failed_slugs": [],
   "sitemap_fallback": false,
-  "upfront": [
-    "coreweave"
-  ],
-  "board": {
-    "oracle": {
-      "bp": 392.0,
-      "as_of": "2026-12-04",
-      "prints_5y": 2.0,
-      "chg_1w": 26.0,
-      "chg_1m": 86.0
-    },
-    "meta": {
-      "bp": 104.0,
-      "as_of": "2026-12-11",
-      "prints_5y": 5.0,
-      "chg_1w": -13.0,
-      "chg_1m": -4.0
-    },
-    "amazon": {
-      "bp": 90.0,
-      "as_of": "2026-12-15",
-      "prints_5y": 1.0,
-      "chg_1w": -2.0,
-      "chg_1m": -3.0
-    },
-    "alphabet": {
-      "bp": 90.0,
-      "as_of": "2026-12-15",
-      "prints_5y": 2.0,
-      "chg_1w": -2.0,
-      "chg_1m": 2.0
-    },
-    "microsoft": {
-      "bp": 45.0,
-      "as_of": "2026-12-15",
-      "prints_5y": 2.0,
-      "chg_1w": -6.0,
-      "chg_1m": -8.0
-    },
-    "broadcom": {
-      "bp": 162.0,
-      "as_of": "2026-12-18",
-      "prints_5y": 1.0,
-      "chg_1w": -18.0,
-      "chg_1m": -18.0
-    },
-    "nvidia": {
-      "bp": 131.0,
-      "as_of": "2026-12-17",
-      "prints_5y": 1.0,
-      "chg_1w": -8.0,
-      "chg_1m": 10.0
-    },
-    "amd": {
-      "bp": 126.0,
-      "as_of": "2026-12-18",
-      "prints_5y": 1.0,
-      "chg_1w": -17.0,
-      "chg_1m": -7.0
-    },
-    "intel": {
-      "bp": 144.0,
-      "as_of": "2026-12-18",
-      "prints_5y": 1.0,
-      "chg_1w": 5.0,
-      "chg_1m": -3.0
-    },
-    "dell": {
-      "bp": 108.0,
-      "as_of": "2026-12-18",
-      "prints_5y": 1.0,
-      "chg_1w": 6.0,
-      "chg_1m": 36.0
-    },
-    "ibm": {
-      "bp": 62.0,
-      "as_of": "2026-12-18",
-      "prints_5y": 1.0,
-      "chg_1w": -6.0,
-      "chg_1m": -9.0
-    },
-    "southern-co": {
-      "bp": 30.0,
-      "as_of": "2026-12-03",
-      "prints_5y": 6.0,
-      "chg_1w": 14.0,
-      "chg_1m": 14.0
-    },
-    "coreweave": {
-      "bp": 1160.0,
-      "as_of": "2026-12-18",
-      "prints_5y": 1.0,
-      "chg_1w": -25.0,
-      "chg_1m": -4.0
-    }
-  }
+  "upfront": [],
+  "board": {}
 }
