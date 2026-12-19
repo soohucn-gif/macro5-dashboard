@@ -14,6 +14,10 @@ on:
     - cron: "23 12 2 * *"
   workflow_dispatch:
     inputs:
+      cloud_only:
+        description: "只更新云端数据、看板和变化快照，跳过飞书与额外模型调用"
+        type: boolean
+        default: false
       full:
         description: "全量回补（首次或数据修复时用）"
         type: boolean
@@ -46,7 +50,7 @@ jobs:
   update:
     runs-on: ubuntu-latest
     # 放在 job 级：step 的 `if:` 在 step 自己的 env 生效之前就求值了，
-    # 只有挂到这里，`if: env.ANTHROPIC_API_KEY != ''` 才读得到。
+    # 只有挂到这里，`if: ${{ !inputs.cloud_only && env.ANTHROPIC_API_KEY != '' }}` 才读得到。
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       # 只有组织级（未绑 workspace）的 key 才需要这个；workspace 级 key 留空即可
@@ -57,6 +61,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
+      - name: Test data readers and comparison logic
+        run: python3 -IB -m unittest discover -s scripts -p 'test*.py'
 
       - name: 判定本次运行类型
         id: mode
@@ -84,14 +91,14 @@ jobs:
       # 下面两步是仅有的第三方依赖。核心管道（fetch_all / build_dashboard）保持纯标准库，
       # 所以这里装在后面 —— 装不上也不影响当天数据已经抓完、看板已经重建。
       - name: 安装 Anthropic SDK
-        if: env.ANTHROPIC_API_KEY != ''
+        if: ${{ !inputs.cloud_only && env.ANTHROPIC_API_KEY != '' }}
         continue-on-error: true
         run: pip install -q anthropic
 
       # 每月取一期美银 FMS。脚本自带两道闸门：当月 15 号之前不跑、已入库的月份不跑，
       # 所以可以天天调用而不会重复花搜索额度。写出的 payload 仍要过 append_fms.py 校验。
       - name: 抓取美银 FMS（Claude + web search）
-        if: env.ANTHROPIC_API_KEY != ''
+        if: ${{ !inputs.cloud_only && env.ANTHROPIC_API_KEY != '' }}
         continue-on-error: true
         run: |
           if [ "${{ github.event.inputs.fms_test }}" = "true" ]; then
@@ -108,7 +115,7 @@ jobs:
 
       # 当日点评。失败只打 warning，推送照发 —— 点评是加分项，不能挡住那条消息。
       - name: 生成当日点评
-        if: env.ANTHROPIC_API_KEY != ''
+        if: ${{ !inputs.cloud_only && env.ANTHROPIC_API_KEY != '' }}
         continue-on-error: true
         run: python3 scripts/commentary.py
 
@@ -118,7 +125,7 @@ jobs:
       # 否则当天抓到的数据整轮作废；失败留到最后一步再标红。
       - name: 推送飞书
         id: notify
-        if: always()
+        if: ${{ always() && !inputs.cloud_only }}
         continue-on-error: true
         env:
           FEISHU_APP_ID: ${{ secrets.FEISHU_APP_ID }}
@@ -133,6 +140,12 @@ jobs:
       - name: 生成上月月度快照
         if: steps.mode.outputs.monthly == 'yes'
         run: python3 scripts/monthly_snapshot.py "$(date -u -d 'last month' +%Y-%m)"
+
+      - name: 生成云端七指标变化与月度对照
+        id: signals
+        if: steps.fetch.outcome == 'success'
+        continue-on-error: true
+        run: python3 scripts/cloud_signals.py
 
       - name: 提交并推送
         run: |
@@ -152,6 +165,7 @@ jobs:
 
       - name: 汇报抓取结果
         env:
+          SIGNAL_OUTCOME: ${{ steps.signals.outcome }}
           NOTIFY_OUTCOME: ${{ steps.notify.outcome }}
         run: |
           python3 - <<'PY'
@@ -168,6 +182,9 @@ jobs:
               print("::error::以下数据源抓取失败：" + "、".join(bad))
           if os.environ.get("NOTIFY_OUTCOME") == "failure":
               print("::error::飞书推送失败（数据已照常提交），详见「推送飞书」步骤日志")
+          if os.environ.get("SIGNAL_OUTCOME") != "success":
+              print("::error::未生成完整的七指标变化快照")
+              sys.exit(1)
           if bad or os.environ.get("NOTIFY_OUTCOME") == "failure":
               sys.exit(1)
           PY
