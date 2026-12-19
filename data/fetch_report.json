@@ -1,31 +1,37 @@
 {
-  "run_at_utc": "2026-12-19T01:18:25+00:00",
+  "run_at_utc": "2026-12-19T03:46:31+00:00",
   "full": false,
   "jobs": [
     {
-      "job": "fetch_real_rate",
+      "job": "real_rates",
       "label": "实际利率期限结构",
-      "ok": false,
-      "error": "RuntimeError: GET failed after 4 tries: https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFII5 (HTTPError: HTTP Error 403: Forbidden)"
+      "ok": true,
+      "rows": 16227,
+      "added": 1,
+      "last_date": "2026-12-18"
     },
     {
-      "job": "fetch_inflation_expectations",
+      "job": "inflation_expectations",
       "label": "通胀预期",
-      "ok": false,
-      "error": "RuntimeError: GET failed after 4 tries: https://fred.stlouisfed.org/graph/fredgraph.csv?id=T30YIEM (HTTPError: HTTP Error 403: Forbidden)"
+      "ok": true,
+      "rows": 588,
+      "added": 0,
+      "last_date": "2026-12-01"
     },
     {
-      "job": "fetch_equity",
+      "job": "equity_indices",
       "label": "股指",
-      "ok": false,
-      "error": "RuntimeError: GET failed after 4 tries: https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500 (HTTPError: HTTP Error 403: Forbidden)"
+      "ok": true,
+      "rows": 14088,
+      "added": 0,
+      "last_date": "2026-12-17"
     },
     {
       "job": "gold",
       "label": "黄金",
       "ok": true,
       "rows": 14766,
-      "added": 1,
+      "added": 0,
       "last_date": "2026-12-19",
       "source": "gold-api.com（备用）"
     },
@@ -34,7 +40,7 @@
       "label": "比特币",
       "ok": true,
       "rows": 4171,
-      "added": 1,
+      "added": 0,
       "last_date": "2026-12-19"
     },
     {
@@ -42,7 +48,7 @@
       "label": "GPU租赁指数",
       "ok": true,
       "rows": 826,
-      "added": 7,
+      "added": 0,
       "last_date": "2026-12-18"
     },
     {
@@ -66,9 +72,8 @@
       "label": "AI信用利差",
       "ok": true,
       "rows": 1681,
-      "added": 7,
-      "last_date": "2026-12-18",
-      "source": "单名汇总页没对上（GET failed after 2 tries: https://irates.today/names.html (HTTPError: HTTP Error 403: Forbidden)），5Y 笔数留空"
+      "added": 0,
+      "last_date": "2026-12-18"
     }
   ]
 }
