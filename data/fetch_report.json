@@ -1,55 +1,49 @@
 {
-  "run_at_utc": "2026-12-18T05:21:27+00:00",
+  "run_at_utc": "2026-12-19T01:18:25+00:00",
   "full": false,
   "jobs": [
     {
-      "job": "real_rates",
+      "job": "fetch_real_rate",
       "label": "实际利率期限结构",
-      "ok": true,
-      "rows": 16226,
-      "added": 0,
-      "last_date": "2026-12-17"
+      "ok": false,
+      "error": "RuntimeError: GET failed after 4 tries: https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFII5 (HTTPError: HTTP Error 403: Forbidden)"
     },
     {
-      "job": "inflation_expectations",
+      "job": "fetch_inflation_expectations",
       "label": "通胀预期",
-      "ok": true,
-      "rows": 588,
-      "added": 0,
-      "last_date": "2026-12-01"
+      "ok": false,
+      "error": "RuntimeError: GET failed after 4 tries: https://fred.stlouisfed.org/graph/fredgraph.csv?id=T30YIEM (HTTPError: HTTP Error 403: Forbidden)"
     },
     {
-      "job": "equity_indices",
+      "job": "fetch_equity",
       "label": "股指",
-      "ok": true,
-      "rows": 14088,
-      "added": 1,
-      "last_date": "2026-12-17"
+      "ok": false,
+      "error": "RuntimeError: GET failed after 4 tries: https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500 (HTTPError: HTTP Error 403: Forbidden)"
     },
     {
       "job": "gold",
       "label": "黄金",
       "ok": true,
-      "rows": 14765,
-      "added": 0,
-      "last_date": "2026-12-18",
+      "rows": 14766,
+      "added": 1,
+      "last_date": "2026-12-19",
       "source": "gold-api.com（备用）"
     },
     {
       "job": "bitcoin",
       "label": "比特币",
       "ok": true,
-      "rows": 4170,
-      "added": 0,
-      "last_date": "2026-12-18"
+      "rows": 4171,
+      "added": 1,
+      "last_date": "2026-12-19"
     },
     {
       "job": "gpu_rental",
       "label": "GPU租赁指数",
       "ok": true,
-      "rows": 819,
-      "added": 0,
-      "last_date": "2026-12-17"
+      "rows": 826,
+      "added": 7,
+      "last_date": "2026-12-18"
     },
     {
       "job": "erp_monthly",
@@ -71,9 +65,9 @@
       "job": "credit_spreads",
       "label": "AI信用利差",
       "ok": true,
-      "rows": 1674,
-      "added": 0,
-      "last_date": "2026-12-17",
+      "rows": 1681,
+      "added": 7,
+      "last_date": "2026-12-18",
       "source": "单名汇总页没对上（GET failed after 2 tries: https://irates.today/names.html (HTTPError: HTTP Error 403: Forbidden)），5Y 笔数留空"
     }
   ]
