@@ -825,3 +825,10 @@ date,gpu,segment,usd_per_hr
 2026-12-18,H100,neo-cloud,3.19
 2026-12-18,H200,neo-cloud,3.72
 2026-12-18,MI300X,neo-cloud,3.14
+2026-12-19,A100,hyperscaler,3.92
+2026-12-19,A100,neo-cloud,1.76
+2026-12-19,B200,neo-cloud,7.54
+2026-12-19,H100,hyperscaler,7.14
+2026-12-19,H100,neo-cloud,3.18
+2026-12-19,H200,neo-cloud,3.69
+2026-12-19,MI300X,neo-cloud,3.14
