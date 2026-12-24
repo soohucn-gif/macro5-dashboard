@@ -1735,4 +1735,5 @@ date,slug,name,name_cn,group,kind,cds_5y_bp,prints,prints_scope,source
 2026-12-21,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,57.7,202,5y,irates.today/cftc-cdx-ig
 2026-12-21,coreweave,CoreWeave,CoreWeave,NeoCloud,single,1135.8,1,all_tenors,irates.today/sec-tape
 2026-12-22,amd,AMD,AMD,芯片/硬件,single,123.2,3,all_tenors,irates.today/sec-tape
+2026-12-22,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,57.7,194,5y,irates.today/cftc-cdx-ig
 2026-12-22,coreweave,CoreWeave,CoreWeave,NeoCloud,single,1103.8,1,all_tenors,irates.today/sec-tape
