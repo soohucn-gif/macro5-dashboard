@@ -1,5 +1,5 @@
 {
-  "run_at_utc": "2026-12-28T06:24:36+00:00",
+  "run_at_utc": "2026-12-28T13:06:52+00:00",
   "full": false,
   "jobs": [
     {
@@ -73,8 +73,16 @@
       "ok": true,
       "rows": 1740,
       "added": 0,
-      "last_date": "2026-12-24",
-      "source": "单名汇总页没对上（GET failed after 2 tries: https://irates.today/names.html (HTTPError: HTTP Error 403: Forbidden)），5Y 笔数留空"
+      "last_date": "2026-12-24"
+    },
+    {
+      "job": "cash_allocations",
+      "label": "居民现金水位(Fed+AAII)",
+      "ok": true,
+      "rows": 307,
+      "added": 0,
+      "last_date": "2026-11-01",
+      "source": "FRED Z.1 + AAII"
     }
   ]
 }
