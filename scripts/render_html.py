@@ -161,6 +161,9 @@ footer ul{padding-left:18px;margin:8px 0}
         <b>派生的数字口径</b>（现金水位、拥挤交易与尾部风险的排名占比、官方 Contrarian
         Trades 标签），<b>不转载 BofA 原始图表与报告正文</b>，其版权归 BofA Global
         Research 所有。每月由定时任务从公开报道检索、交叉验证后写入，再以私有存档的原图读数校正。</li>
+    <li>居民与个人现金水位 — 美联储 Z.1 资金流量表（经 FRED：<code>DABSHNO</code> 存款已含居民货币市场基金份额、
+        <code>TFAABSHNO</code> 总金融资产、<code>BOGZ1LM153064475Q</code> 股权、<code>BOGZ1LM154022375Q</code> 债券，季频，1945 年起）；
+        AAII 美国个人投资者资产配置调查（<code>aaii.com/assetallocationsurvey</code>，月频，本仓库每日抓取累积）。</li>
   </ul>
   <div>完整历史 CSV 见仓库 <code>data/</code> 目录。本页由 GitHub Actions 每日自动重建，
   不构成投资建议。</div>
@@ -385,19 +388,30 @@ function Chart(box, panel){
       if(hidden[l]) return;
       // 缺测点默认跳过但不断笔：周末/假日没报价的序列（跨资产图里的股指、黄金）不会被切成虚线。
       // gapBreak（信用利差）按日历间隔断开，避免两笔稀薄成交被画成一条连续估值。
-      var d="", pen=false, prevI=null;
+      // 单点或孤立点（如刚启动累积的 AAII 首月）额外画圆点，避免空路径不可见。
+      var d="", pen=false, prevI=null, run=0, lastPt=null, col=colorOf(l,li);
+      function flushDot(pt){
+        g+='<circle cx="'+pt[0].toFixed(1)+'" cy="'+pt[1].toFixed(1)+'" r="3.5" fill="'+col+'"/>';
+      }
       for(var i=s.i0;i<s.i1;i++){
         var x=val(l,i);
         if(x===null||(panel.log&&x<=0)) continue;
         if(panel.gapBreak && prevI!==null &&
-           (dayNum(data.dates[i])-dayNum(data.dates[prevI]))>panel.gapBreak) pen=false;
-        d += (pen?"L":"M")+X(i).toFixed(1)+" "+Y(x).toFixed(1)+" "; pen=true;
-        prevI=i;
+           (dayNum(data.dates[i])-dayNum(data.dates[prevI]))>panel.gapBreak){
+          if(run===1 && lastPt) flushDot(lastPt);
+          pen=false; run=0;
+        }
+        var px=X(i), py=Y(x);
+        d += (pen?"L":"M")+px.toFixed(1)+" "+py.toFixed(1)+" ";
+        pen=true; run+=1; lastPt=[px,py]; prevI=i;
       }
-      g+='<path d="'+d+'" fill="none" stroke="'+colorOf(l,li)
-        +'" stroke-width="'+(dashOf(l)?1.5:1.8)+'"'
-        +(dashOf(l)?' stroke-dasharray="7 4"':'')
-        +' stroke-linejoin="round" stroke-linecap="round"/>';
+      if(run===1 && lastPt) flushDot(lastPt);
+      if(d){
+        g+='<path d="'+d+'" fill="none" stroke="'+col
+          +'" stroke-width="'+(dashOf(l)?1.5:1.8)+'"'
+          +(dashOf(l)?' stroke-dasharray="7 4"':'')
+          +' stroke-linejoin="round" stroke-linecap="round"/>';
+      }
     });
     g+='<line class="cross" y1="'+PT+'" y2="'+(H-PB)+'" stroke="'+muted
       +'" stroke-width="1" stroke-dasharray="3 3" style="opacity:0"/>';

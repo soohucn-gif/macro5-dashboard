@@ -11,6 +11,7 @@ import datetime
 import json
 import os
 
+from cash_allocations import AAII_CSV, FED_CSV, build_cash_summary, quarter_end_month_start
 from common import DATA, ROOT, read_csv
 from credit_spreads import credit_bundle
 
@@ -91,6 +92,8 @@ def build():
     fms = read_csv(os.path.join(DATA, "bofa_fms.csv"))
     fms_crowded = read_csv(os.path.join(DATA, "bofa_fms_crowded.csv"))
     fms_contra = read_csv(os.path.join(DATA, "bofa_fms_contrarian.csv"))
+    fed_alloc = read_csv(os.path.join(DATA, FED_CSV))
+    aaii_alloc = read_csv(os.path.join(DATA, AAII_CSV))
 
     # 七档期限，短→长。实际利率三种口径：TIPS 固定期限(5/10/30)、GSW 拟合(2/3)、
     # 派生(1 年，名义 − 克利夫兰联储模型预期)。6 月期没有实际利率，只有名义。
@@ -153,12 +156,51 @@ def build():
         label = "%s · %s" % (gpu, seg_cn.get(seg, seg))
         p_gpu["series"][label] = [lookup.get((d, gpu, seg)) for d in gdates]
 
-    # 美银 FMS：月频，month 列补成月初日期以复用同一套图表逻辑
-    fms_rows = [dict(r, date=r["month"] + "-01") for r in fms]
-    p_fms = panel(fms_rows, {"cash_pct": "现金水位 %",
-                             "top_crowded_pct": "头号拥挤交易 拥挤度 %",
-                             "top_tail_risk_pct": "头号尾部风险 占比 %",
-                             "sentiment_score": "情绪分 (0-10)"}, date_from="1900-01-01")
+    # 美银 FMS + 美联储 Z.1 + AAII：统一月频轴（以 FMS 首期为起点，季频 Z.1 对齐到季末月月初）
+    cash_levels, cash_table = build_cash_summary(fms, fed_alloc, aaii_alloc)
+    fms_by_date = {r["month"] + "-01": r for r in fms if r.get("month")}
+    fed_kpi_rows = [
+        dict(r, date=quarter_end_month_start(r["date"]))
+        for r in fed_alloc if r.get("date")
+    ]
+    fed_by_date = {r["date"]: r for r in fed_kpi_rows}
+    aaii_kpi_rows = [
+        dict(r, date=r["month"] + "-01")
+        for r in aaii_alloc if r.get("month")
+    ]
+    aaii_by_date = {r["date"]: r for r in aaii_kpi_rows}
+    fms_start = min(fms_by_date) if fms_by_date else "1900-01-01"
+    fms_dates = sorted(
+        set(fms_by_date)
+        | {d for d in fed_by_date if d >= fms_start}
+        | {d for d in aaii_by_date if d >= fms_start}
+    )
+    fms_merged = []
+    for d in fms_dates:
+        fr = fms_by_date.get(d) or {}
+        zr = fed_by_date.get(d) or {}
+        ar = aaii_by_date.get(d) or {}
+        fms_merged.append({
+            "date": d,
+            "cash_pct": fr.get("cash_pct"),
+            "fed_cash_fa": zr.get("cash_pct_fa"),
+            "fed_cash_3asset": zr.get("cash_pct_3asset"),
+            "aaii_cash": ar.get("cash_pct"),
+            "top_crowded_pct": fr.get("top_crowded_pct"),
+            "top_tail_risk_pct": fr.get("top_tail_risk_pct"),
+            "sentiment_score": fr.get("sentiment_score"),
+        })
+    p_fms = panel(fms_merged, {
+        "cash_pct": "美银 FMS 现金水位 %",
+        "fed_cash_fa": "美联储 Z.1 居民现金 % (总金融资产)",
+        "fed_cash_3asset": "美联储 Z.1 居民现金 % (股债现池)",
+        "aaii_cash": "AAII 个人现金占比 %",
+        "top_crowded_pct": "头号拥挤交易 拥挤度 %",
+        "top_tail_risk_pct": "头号尾部风险 占比 %",
+        "sentiment_score": "情绪分 (0-10)",
+    }, date_from="1900-01-01")
+    p_fed_kpi = panel(fed_kpi_rows, {"cash_pct_fa": "美联储 Z.1 居民现金 %"}, date_from="1900-01-01")
+    p_aaii_kpi = panel(aaii_kpi_rows, {"cash_pct": "AAII 个人现金占比 %"}, date_from="1900-01-01")
 
     def fms_list(rows, pred, limit=8):
         items = sorted([r for r in rows if pred(r)], key=lambda r: int(r["rank"]))[:limit]
@@ -188,8 +230,10 @@ def build():
     else:
         fms_stale = "　⚠️ 尚未同步到任何一期数据。"
     fms_tables = []
+    if cash_table and cash_table.get("items"):
+        fms_tables.append(cash_table)
     if fms_month:
-        fms_tables = [
+        extra_tables = [
             {"title": "最拥挤交易", "note": "「你认为当前最拥挤的交易是什么」的答案占比",
              "items": fms_list(fms_crowded, lambda r: r["month"] == fms_month)},
             {"title": "最大尾部风险", "note": "受访者票选的头号风险",
@@ -205,7 +249,7 @@ def build():
              "items": fms_list(fms_contra, lambda r: r["month"] == fms_month
                                and r["kind"] == "sector_underweight")},
         ]
-        fms_tables = [t for t in fms_tables if t["items"]]
+        fms_tables.extend([t for t in extra_tables if t["items"]])
 
     # GPU 上游会整天不放数（2026-10-21 起连续空）。看板必须自己说出来，
     # 否则读者会把几天前的价当成今天的。
@@ -294,16 +338,20 @@ def build():
     # （FRED H.15 次日才发 + 周末 + 假日）。
     STALE_DAYS = 7
 
-    def add_kpi(name, unit, p, label, note, is_rate=False, daily=False, chg_unit=None):
+    def add_kpi(name, unit, p, label, note, is_rate=False, daily=False,
+                chg_unit=None, allow_30=True, fallback_chg_30=None):
         d, v = last_valid(p, label)
         if v is None:
             return
-        d30, pct30 = change(p, label, 30)
+        d30, pct30 = change(p, label, 30) if allow_30 else (None, None)
         d365, pct365 = change(p, label, 365)
         use_abs = is_rate or chg_unit == "bp"
+        chg_30 = d30 if use_abs else pct30
+        if allow_30 and chg_30 is None and fallback_chg_30 is not None:
+            chg_30 = fallback_chg_30
         k = {"name": name, "unit": unit, "date": d, "value": v, "note": note,
              "is_rate": is_rate,
-             "chg_30": d30 if use_abs else pct30,
+             "chg_30": chg_30,
              "chg_365": d365 if use_abs else pct365}
         if chg_unit:
             k["chg_unit"] = chg_unit
@@ -340,9 +388,21 @@ def build():
     for spec in credit["kpis"]:
         add_kpi(spec["name"], spec["unit"], credit["panel"]["data"], spec["label"],
                 spec["note"], chg_unit=spec.get("chg_unit"), daily=spec.get("daily", False))
-    add_kpi("FMS 现金水位", "%", p_fms, "现金水位 %", "美银基金经理调查 · 月频", True)
+    add_kpi("FMS 现金水位", "%", p_fms, "美银 FMS 现金水位 %", "美银基金经理调查 · 月频", True)
     add_kpi("FMS 头号拥挤交易", "%", p_fms, "头号拥挤交易 拥挤度 %",
             (fms[-1]["top_crowded_trade"] if fms else "") + " · 月频", True)
+    fed_cl = cash_levels.get("fed_z1")
+    if fed_cl:
+        fed_note = "Fed Z.1 %s · 1945年来%.1f%%分位 · 季频" % (
+            fed_cl["quarter"], fed_cl["cash_pct_fa_pctile"]
+        ) if fed_cl.get("cash_pct_fa_pctile") is not None else "Fed Z.1 %s · 季频" % fed_cl["quarter"]
+        add_kpi("美联储居民现金占比", "%", p_fed_kpi, "美联储 Z.1 居民现金 %",
+                fed_note, is_rate=True, allow_30=False)
+    aaii_cl = cash_levels.get("aaii")
+    if aaii_cl:
+        aaii_note = "AAII %s · 1987年来均值22%% · 月频" % aaii_cl["month"]
+        add_kpi("AAII 个人现金占比", "%", p_aaii_kpi, "AAII 个人现金占比 %",
+                aaii_note, is_rate=True, fallback_chg_30=aaii_cl.get("cash_chg"))
 
     out = {
         "generated_at": datetime.datetime.now(datetime.timezone.utc)
@@ -355,6 +415,7 @@ def build():
                          "span_from": erp[0]["date"][:7], "n_months": len(m_erp),
                          "p_monthly": pctile(m_erp, cur_erp)}
                         if (cur_erp is not None and m_erp) else None),
+        "cash_levels": cash_levels,
         "panels": {
             "real_rate": {"title": "① 利率期限结构：实际 vs 名义"
                                    "（6月 / 1 / 2 / 3 / 5 / 10 / 30 年）",
@@ -433,13 +494,24 @@ def build():
                     "unit": "美元/小时", "freq": "日频",
                     "source": "Silicon Data · SiliconIndex", "data": p_gpu},
             "credit": credit["panel"],
-            "fms": {"title": "⑨ 美银基金经理调查：拥挤交易与反向交易",
-                    "sub": "BofA Global FMS 月度问卷。现金水位是老牌反向指标"
-                           "（<4.0% 触发 sell signal）；拥挤度看的是共识有多挤，"
-                           "反向交易看的是没人站的那一边。" + fms_stale,
-                    "unit": "%", "freq": "月频", "month": fms_month,
+            "fms": {"title": "⑨ 美银基金经理调查：现金水位、拥挤交易与反向交易",
+                    "sub": "结合机构与个人三组现金水位：BofA Global FMS 机构基金经理（≤4.0% 触发卖出信号 / ≥5.0% 买入信号）、"
+                           "美联储 Z.1 居民存款与货基（FRED DABSHNO 已含货基，未重复计算）、AAII 个人投资者资产配置调查。"
+                           "点图例可开关「股债现池」等曲线；下方卡片并排对照三组现金水位、拥挤交易与反向交易。" + fms_stale,
+                    "unit": "%", "freq": "月频 / 季频", "month": fms_month,
+                    "colors": {
+                        "美银 FMS 现金水位 %": 0,
+                        "美联储 Z.1 居民现金 % (总金融资产)": 1,
+                        "美联储 Z.1 居民现金 % (股债现池)": 1,
+                        "AAII 个人现金占比 %": 2,
+                        "头号拥挤交易 拥挤度 %": 3,
+                        "头号尾部风险 占比 %": 4,
+                        "情绪分 (0-10)": 5,
+                    },
+                    "dash": ["美联储 Z.1 居民现金 % (股债现池)"],
+                    "hidden": ["美联储 Z.1 居民现金 % (股债现池)"],
                     "tables": fms_tables,
-                    "source": "BofA Global Fund Manager Survey（派生数字口径，不含原图）",
+                    "source": "BofA Global FMS（派生数字口径，不含原图）· FRED 美联储 Z.1（DABSHNO / TFAABSHNO / BOGZ1*）· AAII Asset Allocation Survey",
                     "data": p_fms},
             "normalized": {"title": "⑩ 跨资产归一对比",
                            "sub": "所选区间的起点 = 100，对数坐标；切换区间基期会跟着走。"
@@ -516,6 +588,42 @@ def write_summary(d):
                   "来源：irates.today 汇总的 SEC / CFTC 公开成交。没有成交的名字不进表。"]
         for c in sheet.get("coverage") or []:
             lines.append("- %s：%s" % (c["group"], c["text"]))
+    cl = d.get("cash_levels") or {}
+    fms_panel = (d.get("panels") or {}).get("fms") or {}
+    fms_tbls = fms_panel.get("tables") or []
+    if any(cl.values()) or fms_tbls:
+        lines += ["", "## 现金水位与美银 FMS", ""]
+        sig_cn = {"sell": "卖出信号", "buy": "买入信号", "neutral": "中性"}
+        bofa = cl.get("bofa_fms")
+        if bofa and bofa.get("cash_pct") is not None:
+            sig = sig_cn.get((bofa.get("cash_rule_signal") or "").strip().lower(), "")
+            lines.append("- 美银 FMS 机构基金经理现金水位 **%.1f%%**（%s%s）"
+                         % (bofa["cash_pct"], bofa.get("month") or "—",
+                            (" · " + sig) if sig else ""))
+        fed = cl.get("fed_z1")
+        if fed and fed.get("cash_pct_fa") is not None:
+            lines.append("- 美联储 Z.1 居民现金占总金融资产 **%.1f%%**（1945年来 %.1f%% 分位），"
+                         "占股债现池 **%s%%**（%s，DABSHNO 已含货基）"
+                         % (fed["cash_pct_fa"], fed.get("cash_pct_fa_pctile") or 0.0,
+                            ("%.1f" % fed["cash_pct_3asset"]) if fed.get("cash_pct_3asset") is not None else "—",
+                            fed.get("quarter") or "—"))
+        aaii = cl.get("aaii")
+        if aaii and aaii.get("cash_pct") is not None:
+            chg = ("，环比 %+.2fpp" % aaii["cash_chg"]) if aaii.get("cash_chg") is not None else ""
+            lines.append("- AAII 个人投资者现金占比 **%.1f%%**（%s%s · 股 %.1f%% / 债 %.1f%%）"
+                         % (aaii["cash_pct"], aaii.get("month") or "—", chg,
+                            aaii.get("stocks_pct") or 0.0, aaii.get("bonds_pct") or 0.0))
+        crowd = next((t for t in fms_tbls if t.get("title") == "最拥挤交易"), None)
+        if crowd and crowd.get("items"):
+            lines.append("- 最拥挤交易（%s）：%s" % (
+                fms_panel.get("month") or "—",
+                " · ".join("%s %g%%" % (i["label"], i["pct"]) if i.get("pct") is not None else i["label"]
+                           for i in crowd["items"][:3])))
+        contra = next((t for t in fms_tbls if t.get("title") == "官方反向交易"), None)
+        if contra and contra.get("items"):
+            lines.append("- 官方反向交易（%s）：%s" % (
+                fms_panel.get("month") or "—",
+                " · ".join(i["label"] for i in contra["items"][:4])))
     lines += ["", "> 完整历史见 `data/*.csv`；看板见 `index.html`。"]
     txt = "\n".join(lines) + "\n"
     with open(os.path.join(DATA, "latest.md"), "w", encoding="utf-8") as fh:

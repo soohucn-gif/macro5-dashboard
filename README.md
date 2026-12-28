@@ -13,7 +13,7 @@
 | ④ | 黄金（伦敦金定盘价） | 日频 | LBMA 官方 JSON | 1968-04 |
 | ⑤ | 比特币 | 日频 | Coinbase Exchange BTC-USD | 2015-07 |
 | ⑥ | GPU 租赁价格指数 | 日频 | Silicon Data SiliconIndex | 2026-08-23（见下） |
-| ⑦ | 美银基金经理调查：拥挤交易与反向交易 | 月频 | BofA Global FMS（派生口径，见下） | 2025-10 |
+| ⑦ | 美银基金经理调查：现金水位、拥挤交易与反向交易 | 月频 / 季频 | BofA Global FMS ＋ FRED 美联储 Z.1 ＋ AAII | FMS 2025-10；Z.1 1945 |
 | ⑧ | AI 产业链信用利差（5Y CDS，bp） | 有成交才有点 | irates.today 汇总的 SEC / CFTC 公开成交 | 单名约 2024-10；CDX 2024-09 |
 
 ## 目录
@@ -33,6 +33,8 @@ data/
   bofa_fms.csv             month, cash_pct, top_crowded_trade, ..., confidence, sources, notes
   bofa_fms_crowded.csv     month, rank, trade, trade_cn, pct
   bofa_fms_contrarian.csv  month, kind, rank, item, item_cn, pct
+  fed_household_alloc.csv  date, quarter, cash_pct_fa, cash_pct_3asset, ...（美联储 Z.1 居民配置，季频）
+  aaii_alloc.csv           month, stocks_pct, bonds_pct, cash_pct, ...（AAII 个人配置，月频累积）
   dashboard.json       看板内联的十年窗口数据
   latest.md            当日文本快照（覆盖写）
   daily/YYYY-MM-DD.md  当日文本快照存档
@@ -120,6 +122,11 @@ Neo-Cloud 与超大规模云两档，H200 / B200 / MI300X 只公开 Neo-Cloud �
    若与前两条写入的数字有出入，用 `scripts/sync_bofa_fms.py` 按月覆盖该期并说明差异。
 
 两条路径都是**按月幂等替换**，互不覆盖对方的月份。若超过 45 天没有新一期，看板面板会自己标出来。
+
+**居民与个人现金水位（并入 ⑦ FMS 面板与每日飞书简报）。**
+- 美联储 Z.1（经 FRED，`data/fed_household_alloc.csv`）：`DABSHNO` **已包含**居民及非营利机构持有的货币市场基金份额（切勿再叠加其他 MMF 序列），同步计算占总金融资产（`TFAABSHNO`）与占股债现三类资产池（`BOGZ1LM153064475Q` + `BOGZ1LM154022375Q` + `DABSHNO`）的比例及 1945 年以来的历史分位。
+- AAII 个人投资者资产配置调查（`data/aaii_alloc.csv`）：每日抓取 `aaii.com/assetallocationsurvey` 当期结果并按月累积，与 1987 年以来长期均值（股 62% / 债 16% / 现金 22%）对照。
+- 每日飞书简报新增「现金水位」（美银 FMS + 美联储 Z.1 + AAII）以及当期美银 FMS「最拥挤交易」「官方反向交易」。
 
 **⑧ 信用利差是成交，不是股价，也不是做市商报价。** 可比表只放能取到公开 5 年期 CDS 的名字，
 按利差从宽到紧排。单名来自 SEC 证券型互换公开播报（DTCC），一天一个数，没有 5 年期成交的日子留空；

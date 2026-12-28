@@ -74,7 +74,7 @@ def fmt_fms(dash):
     if not tables:
         return ""
     out = ["美银基金经理调查（%s 期）：" % (p.get("month") or "—")]
-    for t in tables[:3]:
+    for t in tables[:4]:
         items = "；".join("%s%s" % (i["label"], (" %g%%" % i["pct"]) if i.get("pct") is not None else "")
                           for i in t["items"][:5])
         out.append("- %s：%s" % (t["title"], items))

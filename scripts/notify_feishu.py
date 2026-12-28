@@ -17,6 +17,8 @@
     紧随其后；30 日变动越过阈值的单独提示：
     实际/名义利率 ±10bp、股指 ±2%、黄金 ±2%、BTC ±5%。
   - 发送失败以非零退出，让 Actions 把它标红。
+  - 信用利差之后附现金水位（美银 FMS / 美联储 Z.1 / AAII）及当期美银 FMS 最拥挤交易与官方反向交易；
+    缺哪项跳哪项，不影响其余推送。
   - 若 data/commentary.md 是**今天**生成的，附在数值后面。缺了就不附 ——
     点评是加分项，任何情况下都不能挡住这条推送。
 """
@@ -165,6 +167,7 @@ def compose(dash, report, build_failed):
     credit_line = _credit_line(dash)
     if credit_line:
         lines.append(credit_line)
+    lines.extend(_fms_lines(dash))
 
     alerts = []
     for short, real_name, nom_name in TENORS:
@@ -245,6 +248,70 @@ def _credit_line(dash):
         return "信用利差 5Y CDS " + " · ".join(bits) + " bp（成交回报）"
     except Exception:                                    # noqa: BLE001
         return ""
+
+
+def _fms_lines(dash):
+    """飞书里的现金水位（美银 FMS / 美联储 Z.1 / AAII）与美银 FMS 最拥挤/反向交易。"""
+    out = []
+    try:
+        cl = dash.get("cash_levels") or {}
+        cbits = []
+        sig_cn = {"sell": "卖出信号", "buy": "买入信号", "neutral": "中性"}
+        bofa = cl.get("bofa_fms")
+        if bofa and bofa.get("cash_pct") is not None:
+            meta = []
+            sig = sig_cn.get((bofa.get("cash_rule_signal") or "").strip().lower())
+            if sig:
+                meta.append(sig)
+            if bofa.get("month"):
+                meta.append(str(bofa["month"]))
+            tail = ("(%s)" % ",".join(meta)) if meta else ""
+            cbits.append("美银FMS %.1f%%%s" % (float(bofa["cash_pct"]), tail))
+        fed = cl.get("fed_z1")
+        if fed and fed.get("cash_pct_fa") is not None:
+            fa_str = "%.1f%%金融资产" % float(fed["cash_pct_fa"])
+            if fed.get("cash_pct_fa_pctile") is not None:
+                fa_str += "(%.1f%%分位)" % float(fed["cash_pct_fa_pctile"])
+            if fed.get("cash_pct_3asset") is not None:
+                fa_str += "/%.1f%%股债现" % float(fed["cash_pct_3asset"])
+            if fed.get("quarter"):
+                fa_str += "(%s)" % fed["quarter"]
+            cbits.append("美联储Z.1 " + fa_str)
+        aaii = cl.get("aaii")
+        if aaii and aaii.get("cash_pct") is not None:
+            meta = []
+            if aaii.get("cash_chg") is not None:
+                meta.append("%+.2fpp" % float(aaii["cash_chg"]))
+            if aaii.get("month"):
+                meta.append(str(aaii["month"]))
+            tail = ("(%s)" % ",".join(meta)) if meta else ""
+            cbits.append("AAII %.1f%%%s" % (float(aaii["cash_pct"]), tail))
+        if cbits:
+            out.append("现金水位 " + " · ".join(cbits))
+
+        p = (dash.get("panels") or {}).get("fms") or {}
+        tables = p.get("tables") or []
+        month = p.get("month") or (bofa.get("month") if bofa else "") or ""
+        mtag = ("(%s)" % month) if month else ""
+        crowd = next((t for t in tables if t.get("title") == "最拥挤交易"), None)
+        if crowd and crowd.get("items"):
+            items = []
+            for i in crowd["items"][:3]:
+                lab = i.get("label")
+                if not lab:
+                    continue
+                pct = i.get("pct")
+                items.append("%s %g%%" % (lab, pct) if pct is not None else str(lab))
+            if items:
+                out.append("FMS最拥挤%s %s" % (mtag, " · ".join(items)))
+        contra = next((t for t in tables if t.get("title") == "官方反向交易"), None)
+        if contra and contra.get("items"):
+            items = [str(i["label"]) for i in contra["items"][:4] if i.get("label")]
+            if items:
+                out.append("FMS反向%s %s" % (mtag, " · ".join(items)))
+    except Exception:                                    # noqa: BLE001
+        return out
+    return out
 
 
 def today_commentary():
