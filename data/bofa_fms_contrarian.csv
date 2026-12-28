@@ -249,3 +249,17 @@ month,kind,rank,item,item_cn,pct
 2026-11,tail_risk,3,2nd wave of inflation,第二波通胀,14
 2026-11,contrarian,4,Long energy / short industrials,,
 2026-11,tail_risk,4,Disorderly rise in bond yields,债券收益率无序上行,13
+2026-12,contrarian,1,Long gold / short US dollar,,
+2026-12,most_underweight,1,Bonds,,
+2026-12,sector_underweight,1,Energy,,-19
+2026-12,tail_risk,1,AI bubble,AI 泡沫,35
+2026-12,contrarian,2,Long cash / short US stocks,,
+2026-12,most_underweight,2,Real estate,,
+2026-12,tail_risk,2,AI hyperscaler credit event,大型云服务商信用事件,34
+2026-12,contrarian,3,Long low-quality / short high-quality stocks,,
+2026-12,most_underweight,3,UK,,
+2026-12,tail_risk,3,Disorderly rise in sovereign yields,主权债收益率无序上行,11
+2026-12,contrarian,4,Long energy / short health care,,
+2026-12,most_underweight,4,Energy,,
+2026-12,most_underweight,5,Cash,,
+2026-12,most_underweight,6,Eurozone,,
