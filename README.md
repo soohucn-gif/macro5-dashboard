@@ -156,6 +156,11 @@ python3 scripts/fms_api.py --dry-run        # 主路径：Claude + web search �
 python3 scripts/commentary.py --dry-run     # 当日中文点评
 ```
 
+**黄金与 GPU 两个源的容错。** LBMA 自 2026-10 起对 GitHub Runner 回 403，`fetch_gold` 依次降级：
+Coinbase PAXG-USD 日收盘 → Yahoo GC=F 期货 → gold-api.com 现货快照，每档都校验「非空 / 不过期 / 与上次读数偏差 <10%」，
+只补缺口并刷新最近 3 天，已入库的历史值不覆盖；LBMA 一旦恢复，定盘价按日期覆盖备用值。
+Silicon Data 公开页只给滚动 7 天窗口，单档缺数只告警（下一轮会补回），只有某档连续 3 天无新数据才让整轮标红。
+
 **核心管道零依赖**（`fetch_all.py` / `build_dashboard.py` / `append_fms.py` 等），Python 3.8+ 即可。
 只有 `fms_api.py` 与 `commentary.py` 用 `anthropic` SDK，且都是可降级的：
 没装包或没配 key 就安静跳过，当天的数据抓取、看板重建、飞书推送全都照常。

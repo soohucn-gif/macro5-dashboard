@@ -407,12 +407,54 @@ def fetch_equity():
 
 
 # ------------------------------------------------------------------ 3. 黄金
-def _gold_fallback():
-    """备用：gold-api.com 免费 XAU/USD 现货价（无需 key）。
+# 主源 LBMA 自 2026-10-01 起对 GitHub Runner IP 回 403（Cloudflare），短期内不会恢复。
+# 备用链按「最接近现货日收盘」排序，每一档都带三道校验，通过才采用：
+#   ① 非空；② 最新一天距今不超过 GOLD_MAX_STALE_DAYS；③ 与库里最后一个值偏差 < GOLD_MAX_JUMP。
+# 校验不过就换下一档 —— 一个会悄悄返回旧数或错数的源，比抓不到更糟。
+LBMA_BLOCKED_SINCE = "2026-10-01"      # 此日期起库里的值都来自备用源，允许被日线重写
+GOLD_MAX_STALE_DAYS = 4                # 周末 + 节假日的余量
+GOLD_MAX_JUMP = 0.10                   # 相邻两次读数偏差超 10% 视为错数
+GOLD_REFRESH_DAYS = 3                  # 最近几天的备用值允许被更准的日线收盘刷新
+GOLD_LOOKBACK_DAYS = 100               # 备用源回看窗口：覆盖封锁期并补齐缺口（Coinbase 单次上限 300 根）
 
-    LBMA 主源被 Cloudflare 拦截时用。返回 [(date, usd_per_oz)]。
-    注意这是抓取时刻的现货价，不是 LBMA 下午定盘价 —— 语义上记为备用源，
-    上游调用方会在飞书推送里标出来。
+
+def _gold_paxg():
+    """备用 1：Coinbase Exchange PAXG-USD 日线收盘（1 枚 PAXG = 1 金衡盎司实物金）。
+
+    与比特币同一个 API，Runner 上已验证可达；7×24 交易，周末也有价；
+    能一次回补整个封锁期。价格相对现货有极小的代币折溢价（实测 <0.5%）。
+    返回字段 [time, low, high, open, close, volume]。
+    """
+    start = TODAY - datetime.timedelta(days=GOLD_LOOKBACK_DAYS)
+    url = ("https://api.exchange.coinbase.com/products/PAXG-USD/candles"
+           "?granularity=86400&start=%sT00:00:00Z&end=%sT23:59:59Z" % (start, TODAY))
+    out = {}
+    for c in http_get_json(url, expect=list):
+        d = datetime.datetime.fromtimestamp(c[0], datetime.timezone.utc).date().isoformat()
+        out[d] = round(float(c[4]), 2)
+    return sorted(out.items())
+
+
+def _gold_yahoo():
+    """备用 2：Yahoo Finance COMEX 黄金期货 GC=F 日线收盘（含期现基差，仅工作日）。"""
+    d = http_get_json("https://query1.finance.yahoo.com/v8/finance/chart/GC=F"
+                      "?range=3mo&interval=1d", expect=dict)
+    res = d["chart"]["result"][0]
+    off = int((res.get("meta") or {}).get("gmtoffset") or 0)
+    closes = res["indicators"]["quote"][0]["close"]
+    out = {}
+    for ts, px in zip(res["timestamp"], closes):
+        if px is None:
+            continue
+        day = datetime.datetime.fromtimestamp(ts + off, datetime.timezone.utc).date()
+        out[day.isoformat()] = round(float(px), 2)
+    return sorted(out.items())
+
+
+def _gold_spot():
+    """备用 3：gold-api.com 免费 XAU/USD 现货快照（无需 key），只有「此刻」一个点。
+
+    注意这是抓取时刻的现货价，不是 LBMA 下午定盘价；只在前两档都失败时兜底。
     """
     d = http_get_json("https://api.gold-api.com/price/XAU", browser_ua=False)
     px = d.get("price")
@@ -424,13 +466,37 @@ def _gold_fallback():
     return [(date, round(float(px), 2))]
 
 
+GOLD_FALLBACKS = [("Coinbase PAXG（备用）", _gold_paxg),
+                  ("Yahoo GC=F 期货（备用）", _gold_yahoo),
+                  ("gold-api.com（备用）", _gold_spot)]
+
+
+def _gold_last_known():
+    rows = [r for r in read_csv(os.path.join(DATA, "gold.csv")) if r.get("usd_per_oz")]
+    return float(rows[-1]["usd_per_oz"]) if rows else None
+
+
+def _gold_validate(pairs, last_px):
+    """备用源结果过三道关，不过就抛，让调用方换下一档。"""
+    if not pairs:
+        raise ValueError("0 rows")
+    if any(px <= 0 for _, px in pairs):
+        raise ValueError("non-positive price")
+    d, px = pairs[-1]
+    age = (TODAY - datetime.date.fromisoformat(d)).days
+    if age > GOLD_MAX_STALE_DAYS:
+        raise ValueError("stale: latest %s is %d days old" % (d, age))
+    if last_px and abs(px / last_px - 1) > GOLD_MAX_JUMP:
+        raise ValueError("implausible: %s %.2f vs last stored %.2f" % (d, px, last_px))
+
+
 def fetch_gold():
     """LBMA 官方定盘价 JSON（主源），v = [USD, GBP, EUR]，1968 年至今。
 
-    2026-10-01 起 LBMA 对 GitHub Runner IP 回 403（Cloudflare 拦截），
-    主源失败时自动降级到 gold-api.com 免费 XAU 现货价。实际用的源放在
-    返回的第 5 个元素里，进 fetch_report.json 的 source 字段，飞书推送里
-    会把备用源标出来。
+    主源失败 → 依次试 GOLD_FALLBACKS，第一个通过校验的胜出。实际用的源放在
+    返回的第 5 个元素里，进 fetch_report.json 的 source 字段（含「备用」二字，
+    飞书推送据此提示）。LBMA 一旦恢复，其定盘价按日期覆盖备用值，历史自愈。
+    备用源只补 LBMA_BLOCKED_SINCE 之后缺的日期并刷新最近 GOLD_REFRESH_DAYS 天，已入库的历史值不覆盖。
     """
     try:
         data = http_get_json("https://prices.lbma.org.uk/json/gold_pm.json", expect=list)
@@ -444,13 +510,31 @@ def fetch_gold():
             raise ValueError("LBMA: 0 rows parsed")
         source = "LBMA"
     except Exception as e:                        # noqa: BLE001 — 主源挂了就降级
-        print("[warn] gold: LBMA 失败（%s: %s），降级到 gold-api.com 备用源"
+        print("[warn] gold: LBMA 失败（%s: %s），降级到备用源链"
               % (type(e).__name__, e), file=sys.stderr, flush=True)
-        rows = [{"date": d, "usd_per_oz": v} for d, v in _gold_fallback()]
-        source = "gold-api.com（备用）"
+        last_px, errors, rows, source = _gold_last_known(), [], None, ""
+        # 备用值只做两件事：补缺口、刷新最近几天的快照；已有的历史值不覆盖（口径不同，不换成另一种近似）
+        have = {r["date"] for r in read_csv(os.path.join(DATA, "gold.csv"))}
+        recent = (TODAY - datetime.timedelta(days=GOLD_REFRESH_DAYS)).isoformat()
+        for name, fn in GOLD_FALLBACKS:
+            try:
+                pairs = fn()
+                _gold_validate(pairs, last_px)
+            except Exception as fe:               # noqa: BLE001 — 换下一档
+                errors.append("%s: %s: %s" % (name, type(fe).__name__, fe))
+                print("[warn] gold: %s 不可用（%s: %s）"
+                      % (name, type(fe).__name__, fe), file=sys.stderr, flush=True)
+                continue
+            keep = [(d, v) for d, v in pairs if d >= LBMA_BLOCKED_SINCE
+                    and (d not in have or d >= recent)]
+            rows = [{"date": d, "usd_per_oz": v} for d, v in keep]
+            source = name
+            break
+        if not rows:
+            raise RuntimeError("黄金：LBMA 与全部备用源均不可用 —— " + "；".join(errors))
     n, added = merge_csv(os.path.join(DATA, "gold.csv"),
                          ["date", "usd_per_oz"], ("date",), rows)
-    return "gold", n, added, rows[-1]["date"] if rows else "", source
+    return "gold", n, added, rows[-1]["date"], source
 
 
 # ---------------------------------------------------------------- 4. 比特币
@@ -505,50 +589,76 @@ def _gpu_page(raw):
     return (got.group(1) if got else None), pts
 
 
+GPU_MAX_STALE_DAYS = 3     # 窗口是滚动 7 天：某档连续 3 天没更新就必须报警，再拖就补不回来了
+
+
+def _gpu_scrape(slots):
+    """逐档抓取。返回 (rows, empty_slots)。页面打不开/解析不出/indexes 为空都算该档缺数。"""
+    rows, empty = [], []
+    for gpu, seg in slots:
+        url = ("https://portal.silicondata.com/gpu-index-chart"
+               "?standalone=true&gpu=%s&mainTab=%s" % (gpu, seg))
+        try:
+            seg_actual, pts = http_get(url, parse=_gpu_page)
+        except RuntimeError:
+            empty.append((gpu, seg))
+            continue
+        if not pts:
+            empty.append((gpu, seg))
+            continue
+        for d, v in pts:
+            rows.append({"date": d, "gpu": gpu.upper(), "segment": seg_actual or seg,
+                         "usd_per_hr": v})
+    return rows, empty
+
+
 def fetch_gpu():
     """Silicon Data 公开图表端点。免费层只吐**滚动 7 天**窗口，
 
     所以本地 CSV 用 append 语义：每天跑一次，历史就在仓库里自己长出来。
     没有任何 10 年历史可回补 —— 该指数 2025 年才发布。
 
-    某张卡的页面解析不出来时，其余卡照常入库，但整类仍记失败 ——
-    否则那张卡会悄无声息地停更，而错过的 7 天窗口事后补不回来。
+    **为什么单档缺数不该整轮失败：** 窗口有 7 天，今天某档没抓到，明天那一次
+    会把今天一起补回来，没有数据损失；而一张卡的页面抽风（或上游偶尔不放数）
+    就把整个日更标红，只会让真警报淹没在噪音里。所以：
+      · 缺的档先整体重试一遍（隔几秒，页面抖动多半能过）；
+      · 仍缺的档只打警告、写进 source 字段，其余档照常入库；
+      · 只有「某档在库里的最新日期落后超过 GPU_MAX_STALE_DAYS 天」才记失败 ——
+        那时 7 天窗口快滚过去了，再不处理就真丢数了。
     """
-    rows, missing = [], []
-    for gpu in GPUS:
-        for seg in SEGMENTS[gpu]:
-            url = ("https://portal.silicondata.com/gpu-index-chart"
-                   "?standalone=true&gpu=%s&mainTab=%s" % (gpu, seg))
-            try:
-                seg_actual, pts = http_get(url, parse=_gpu_page)
-            except RuntimeError:
-                missing.append("%s/%s" % (gpu, seg))
-                continue
-            for d, v in pts:
-                rows.append({"date": d, "gpu": gpu.upper(), "segment": seg_actual or seg,
-                             "usd_per_hr": v})
-    total_pages = sum(len(v) for v in SEGMENTS.values())
-    if not rows:
-        # 区分两种空：页面能打开、结构也还在，只是上游当期没放数（2026-10-21 起连续空，
-        # 页面自己显示 "No chart data available"）—— 这种不该天天把整轮标红。
-        # 全部页面都解析不出结构才算真改版。
-        if len(missing) < total_pages:
-            existing = read_csv(os.path.join(DATA, "gpu_rental.csv"))
-            last = max((r["date"] for r in existing), default="—")
-            print("[warn] gpu: %d/%d 个页面正常返回但 indexes 为空"
-                  "（Silicon Data 当期未放数），保留已有历史，最后有值 %s"
-                  % (total_pages - len(missing), total_pages, last), file=sys.stderr)
-            return ("gpu_rental", len(existing), 0, last,
-                    "上游无数据（最后有值 %s）" % last)
-        raise RuntimeError("silicon data: %d 个页面均未解析出 indexes 结构，像是改版了"
-                           % total_pages)
-    n, added = merge_csv(os.path.join(DATA, "gpu_rental.csv"),
-                         ["date", "gpu", "segment", "usd_per_hr"],
-                         ("date", "gpu", "segment"), rows)
+    import time
+    slots = [(g, s) for g in GPUS for s in SEGMENTS[g]]
+    rows, missing = _gpu_scrape(slots)
     if missing:
-        raise RuntimeError("silicon data: %s 解析不到数据（其余 %d 个点已入库）"
-                           % ("、".join(missing), len(rows)))
-    return "gpu_rental", n, added, max(r["date"] for r in rows)
+        time.sleep(5)
+        more, missing = _gpu_scrape(missing)
+        rows += more
+    path = os.path.join(DATA, "gpu_rental.csv")
+    if rows:
+        n, added = merge_csv(path, ["date", "gpu", "segment", "usd_per_hr"],
+                             ("date", "gpu", "segment"), rows)
+    else:
+        existing = read_csv(path)
+        n, added = len(existing), 0
+
+    # 新鲜度：每个档位在库里的最新日期
+    latest = {}
+    for r in read_csv(path):
+        k = (r["gpu"].lower(), r["segment"])
+        latest[k] = max(latest.get(k, ""), r["date"])
+    cutoff = (TODAY - datetime.timedelta(days=GPU_MAX_STALE_DAYS)).isoformat()
+    stale = ["%s/%s(最后 %s)" % (g, s, latest.get((g, s), "无"))
+             for g, s in slots if latest.get((g, s), "") < cutoff]
+    if stale:
+        raise RuntimeError("silicon data: %s 已超过 %d 天没有新数据，7 天窗口即将滚过"
+                           % ("、".join(stale), GPU_MAX_STALE_DAYS))
+    last = max(latest.values()) if latest else ""
+    if missing:
+        names = "、".join("%s/%s" % m for m in missing)
+        print("[warn] silicon data: %s 本轮未取到数据，已跳过（待下一轮 7 天窗口补回；其余 %d 个点已入库）"
+              % (names, len(rows)), file=sys.stderr, flush=True)
+        return "gpu_rental", n, added, last, "Silicon Data（本轮缺 %s）" % names
+    return "gpu_rental", n, added, last
 
 
 # --------------------------------------------- 6. 隐含股权风险溢价 (Damodaran)
