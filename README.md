@@ -14,6 +14,7 @@
 | ⑤ | 比特币 | 日频 | Coinbase Exchange BTC-USD | 2015-07 |
 | ⑥ | GPU 租赁价格指数 | 日频 | Silicon Data SiliconIndex | 2026-08-23（见下） |
 | ⑦ | 美银基金经理调查：拥挤交易与反向交易 | 月频 | BofA Global FMS（派生口径，见下） | 2025-10 |
+| ⑧ | AI 产业链信用利差（5Y CDS，bp） | 有成交才有点 | irates.today 汇总的 SEC / CFTC 公开成交 | 单名约 2024-10；CDX 2024-09 |
 
 ## 目录
 
@@ -27,6 +28,8 @@ data/
   gold.csv             date, usd_per_oz
   bitcoin.csv          date, close, high, low
   gpu_rental.csv       date, gpu, segment, usd_per_hr
+  credit_spreads.csv   date, slug, name, group, kind, cds_5y_bp, ...（5Y CDS，bp）
+  credit_spread_status.json  上一轮信用利差抓取的出处、对账和告警
   bofa_fms.csv             month, cash_pct, top_crowded_trade, ..., confidence, sources, notes
   bofa_fms_crowded.csv     month, rank, trade, trade_cn, pct
   bofa_fms_contrarian.csv  month, kind, rank, item, item_cn, pct
@@ -35,8 +38,10 @@ data/
   daily/YYYY-MM-DD.md  当日文本快照存档
   monthly/YYYY-MM.md   月度文本快照（环比 / 同比 / 月内区间）
   fetch_report.json    上一轮各源成败与增量行数
+  commentary.md        当日中文点评（Claude 生成，随飞书推送）
 index.html             自包含单文件看板（无外部依赖）
-scripts/               抓取与构建脚本，纯标准库，无需 pip install
+scripts/               抓取与构建脚本。核心管道纯标准库；
+                       fms_api.py 与 commentary.py 需要 anthropic SDK（见下）
 ```
 
 ## 几处必须说明的口径
@@ -102,35 +107,64 @@ Neo-Cloud 与超大规模云两档，H200 / B200 / MI300X 只公开 Neo-Cloud �
 
 取数链路（**主路径走公开互联网，不依赖本机任何存档**）：
 
-1. **主路径** — `macro5-fms-monthly` 定时任务（每月 16/18/20/22/24 号 09:40）从公开媒体
-   （Reuters / CNBC / ZeroHedge / Mace News / hedgefundtips / 华尔街见闻 等）检索新一期结果，
-   交叉验证后组成 JSON，经 `scripts/append_fms.py` **校验**写入。校验会挡住：缺出处、
-   月份格式错、现金水位越界、拥挤交易缺失等情况 —— 没有出处的数字不进库。
-   每期都记 `sources`（实际读过的 URL）与 `confidence`（high/medium/low）。
-2. **校正路径** — `bofa-fms-monthly` 任务逐张读 BofA 原图（私有存档），比通稿转述更权威；
-   若与主路径写入的数字有出入，用 `scripts/sync_bofa_fms.py` 按月覆盖该期并说明差异。
-3. 云端 Actions 只是把已提交的 CSV 读进看板，不参与取数。
+1. **主路径（2026-10-23 起）** — `scripts/fms_api.py` 在 GitHub Actions 里调用
+   Claude API + web search 检索新一期结果，按固定 JSON schema 输出，再经
+   `scripts/append_fms.py` **校验**写入。校验会挡住：缺出处、月份格式错、
+   现金水位越界、拥挤交易缺失 —— 没有出处的数字不进库。
+   脚本还会把模型给的 `sources` 与 web search 真正返回过的 URL 做交集过滤，
+   **没在搜索结果里出现过的链接一律丢掉**，防的是编链接。
+   两道闸门控制调用量：当月 15 号之前不跑、该月已入库就不跑。
+2. **兜底路径** — 本机 `macro5-fms-monthly` 定时任务（16/18/20/22/24 号），
+   云端没取到时补位。它开头就检查「已入库则安静退出」，不会与云端抢写同一个月。
+3. **校正路径** — `bofa-fms-monthly` 任务逐张读 BofA 原图（私有存档），比通稿转述更权威；
+   若与前两条写入的数字有出入，用 `scripts/sync_bofa_fms.py` 按月覆盖该期并说明差异。
 
 两条路径都是**按月幂等替换**，互不覆盖对方的月份。若超过 45 天没有新一期，看板面板会自己标出来。
+
+**⑧ 信用利差是成交，不是股价，也不是做市商报价。** 可比表只放能取到公开 5 年期 CDS 的名字，
+按利差从宽到紧排。单名来自 SEC 证券型互换公开播报（DTCC），一天一个数，没有 5 年期成交的日子留空；
+CDX.NA.IG 5 年是同日 CFTC 指数成交的中位数。两条都由 [irates.today](https://irates.today/about.html)
+做成派生序列，本仓库带署名使用，**不保存原始逐笔**。
+
+1 周 = 截至日往前 5 个工作日，1 月 = 往前 21 个工作日（周一至周五），取该日或之前最后一笔成交相减。
+这和 irates.today 汇总表上的 1 week / 1 month 是同一窗口，不是 30 个自然日。
+表上的「5 年风险中性 PD」用回收率 R=40%、`PD=1−e^(−5s/0.6)`，**是风险中性换算，不是真实世界违约率**。
+评级和代表性债券收益率不在这条成交带上，页面不编。新闻里的 Markit / S&P 综合报价、以及用债券成交
+拟合出来的模型利差，是另一种数，不和成交写在同一列。
+
+Meta 是超大规模算力的买方，并不是亚马逊、微软、Alphabet、甲骨文那种意义上的公有云厂商。
+台积电、ASML、美光、SK 海力士、三星、Marvell、超微电脑、慧与、Arista、阿里巴巴、Nebius、
+Applied Digital、OpenAI、Anthropic、xAI、Vertiv、Equinix 在公开单名板上没有页面时只出现在覆盖说明里。
+站点地图以后若多挂出有 CSV 的名字，下一次日更会自动收进表。
+
+这一类抓取失败**不会**让「数据更新」整轮失败：脚本留下上次的 CSV，看板标明沿用上次，其余序列照常提交。
 
 ## 运行
 
 ```bash
+python3 scripts/credit_spreads.py --dry-run   # 只打印信用利差，不写库
 python3 scripts/fetch_all.py            # 增量
 python3 scripts/fetch_all.py --full     # 全量回补
 python3 scripts/build_dashboard.py      # 重建 index.html + dashboard.json + latest.md
 python3 scripts/monthly_snapshot.py 2026-08
 python3 scripts/append_fms.py payload.json   # 主路径：写入一期网络来源的 FMS（带校验）
 python3 scripts/sync_bofa_fms.py            # 校正路径：用本机私有存档的原图读数覆盖
+
+# 下面两个需要 anthropic SDK 与 ANTHROPIC_API_KEY（没 key 会自己跳过，不报错）
+pip install anthropic
+python3 scripts/fms_api.py --dry-run        # 主路径：Claude + web search 抓一期 FMS
+python3 scripts/commentary.py --dry-run     # 当日中文点评
 ```
 
-无第三方依赖，Python 3.8+ 即可。
+**核心管道零依赖**（`fetch_all.py` / `build_dashboard.py` / `append_fms.py` 等），Python 3.8+ 即可。
+只有 `fms_api.py` 与 `commentary.py` 用 `anthropic` SDK，且都是可降级的：
+没装包或没配 key 就安静跳过，当天的数据抓取、看板重建、飞书推送全都照常。
 
 ## 自动化
 
 `.github/workflows/update.yml`
 
-- 每日两枪：主枪 22:12 UTC、补枪 00:12 UTC —— 抓取 → 重建看板 → 飞书推送 → 提交推送。
+- 每日两枪：主枪 22:12 UTC、补枪 00:12 UTC —— 抓取 → 重建看板 → FMS（按需）→ 点评 → 飞书推送 → 提交推送。
   GitHub 的定时触发天天迟到：2026-09 实测主枪约 00:00–00:50 UTC（北京 08:00–08:50）才开跑，
   补枪约 04:30–05:00 UTC。飞书推送实际在北京 8 点多到
 - 每月 2 号 12:23 UTC：额外生成上月月度快照

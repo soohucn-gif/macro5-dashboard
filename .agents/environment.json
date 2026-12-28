@@ -1,0 +1,3 @@
+{
+  "install": "python3 -c 'import anthropic' 2>/dev/null || python3 -m pip install --no-input -q anthropic"
+}

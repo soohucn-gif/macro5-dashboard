@@ -12,6 +12,7 @@ import json
 import os
 
 from common import DATA, ROOT, read_csv
+from credit_spreads import credit_bundle
 
 TODAY = datetime.date.today()
 WINDOW_START = (TODAY - datetime.timedelta(days=3660)).isoformat()   # 约 10 年
@@ -48,6 +49,20 @@ def last_valid(p, label):
     return None, None
 
 
+def at_date(p, label, date):
+    """取某序列在**指定日期**的值，该日无值就返回 None。
+
+    期限结构必须是同一天的横截面，所以这里刻意不向前回退找值 —— 回退会把
+    不同交易日的点拼成一条假曲线。
+    """
+    try:
+        i = p["dates"].index(date)
+    except ValueError:
+        return None
+    vals = p["series"].get(label)
+    return vals[i] if vals else None
+
+
 def change(p, label, days):
     """相对 N 个自然日前最近一个有效点的变动 (绝对值差, 百分比)。"""
     d, cur = last_valid(p, label)
@@ -77,7 +92,13 @@ def build():
     fms_crowded = read_csv(os.path.join(DATA, "bofa_fms_crowded.csv"))
     fms_contra = read_csv(os.path.join(DATA, "bofa_fms_contrarian.csv"))
 
-    p_rr = panel(rr, {"dfii5": "5年期实际利率", "dgs5": "5年期名义利率",
+    # 七档期限，短→长。实际利率三种口径：TIPS 固定期限(5/10/30)、GSW 拟合(2/3)、
+    # 派生(1 年，名义 − 克利夫兰联储模型预期)。6 月期没有实际利率，只有名义。
+    p_rr = panel(rr, {"real6mo_derived": "6月期实际利率(派生)", "dgs6mo": "6月期名义利率",
+                      "real1_derived": "1年期实际利率(派生)", "dgs1": "1年期名义利率",
+                      "tipsy2": "2年期实际利率", "dgs2": "2年期名义利率",
+                      "tipsy3": "3年期实际利率", "dgs3": "3年期名义利率",
+                      "dfii5": "5年期实际利率", "dgs5": "5年期名义利率",
                       "dfii10": "10年期实际利率", "dgs10": "10年期名义利率",
                       "dfii30": "30年期实际利率", "dgs30": "30年期名义利率"})
     p_ie = panel(ie, {"be10y": "市场 · 10年盈亏平衡", "fwd5y5y": "市场 · 5年后5年远期",
@@ -186,6 +207,64 @@ def build():
         ]
         fms_tables = [t for t in fms_tables if t["items"]]
 
+    # GPU 上游会整天不放数（2026-10-21 起连续空）。看板必须自己说出来，
+    # 否则读者会把几天前的价当成今天的。
+    gpu_stale = ""
+    if p_gpu["dates"]:
+        age = (TODAY - datetime.date.fromisoformat(p_gpu["dates"][-1])).days
+        if age >= 3:
+            gpu_stale = ("　⚠️ 上游最后放数 %s，已 %d 天未更新（Silicon Data 当期未放数）。"
+                         % (p_gpu["dates"][-1], age))
+
+    # 利率期限结构的当期横截面：七档并排看曲线形状。倒挂、陡平、哪一段在动，
+    # 看横截面比看 13 条时间序列直观得多。
+    # 两个参考日刻意分开：名义取最新交易日，实际取「2 年期有值」的最新交易日
+    # —— 美联储 GSW 那个文件比 FRED 滞后约一周，混成一天就是假曲线。
+    # 第四个元素：是不是派生档。派生档不进盈亏平衡表 —— 名义减实际恰好等于当初
+    # 减去的那个预期，是恒等式不是独立读数。
+    RATE_TENORS = [("6月", "6月期名义利率", "6月期实际利率(派生)", True),
+                   ("1年", "1年期名义利率", "1年期实际利率(派生)", True),
+                   ("2年", "2年期名义利率", "2年期实际利率", False),
+                   ("3年", "3年期名义利率", "3年期实际利率", False),
+                   ("5年", "5年期名义利率", "5年期实际利率", False),
+                   ("10年", "10年期名义利率", "10年期实际利率", False),
+                   ("30年", "30年期名义利率", "30年期实际利率", False)]
+    nom_date, _ = last_valid(p_rr, "10年期名义利率")
+    real_date, _ = last_valid(p_rr, "2年期实际利率")
+    rate_tables = []
+    if nom_date:
+        rate_tables.append({
+            "title": "名义利率曲线",
+            "note": "%s · FRED DGS 系列" % nom_date,
+            "scale": 6,
+            "items": [{"label": lab, "pct": at_date(p_rr, nk, nom_date)}
+                      for lab, nk, _, _ in RATE_TENORS]})
+    if real_date:
+        rate_tables.append({
+            "title": "实际利率曲线",
+            "note": ("%s · 5/10/30年=TIPS 固定期限，市场直接定价；2/3年=美联储 GSW "
+                     "拟合曲线；带*的 6月/1年无任何市场化来源，是名义减克利夫兰联储"
+                     "模型的 1 年通胀预期派生的（6月期连配套期限的预期都没有，"
+                     "用 1 年近似，误差量级约 0.1pp、通胀拐点处可到 0.3pp）"
+                     % real_date),
+            "scale": 6,
+            "items": [{"label": lab + ("*" if drv else ""),
+                       "pct": (None if rk is None else at_date(p_rr, rk, real_date))}
+                      for lab, _, rk, drv in RATE_TENORS]})
+        # 盈亏平衡 = 同一天的名义 − 实际。必须同日相减，跨日相减得到的是噪音。
+        be_items = []
+        for lab, nk, rk, drv in RATE_TENORS:
+            nv = at_date(p_rr, nk, real_date)
+            rv = None if (rk is None or drv) else at_date(p_rr, rk, real_date)
+            be_items.append({"label": lab,
+                             "pct": (None if None in (nv, rv) else round(nv - rv, 2))})
+        rate_tables.append({
+            "title": "盈亏平衡通胀（名义 − 实际）",
+            "note": ("%s · 同日相减，这是市场对该期限通胀的定价。6月与1年留空是"
+                     "因为那两档的实际利率本身就是名义减预期派生的，再减一次只会"
+                     "得回那个预期，是恒等式不是读数" % real_date),
+            "scale": 6, "items": be_items})
+
     # 跨资产归一：十年窗口内各自首个有效值 = 100
     def rebase(p, label, out_label):
         vals = p["series"].get(label)
@@ -215,16 +294,19 @@ def build():
     # （FRED H.15 次日才发 + 周末 + 假日）。
     STALE_DAYS = 7
 
-    def add_kpi(name, unit, p, label, note, is_rate=False, daily=False):
+    def add_kpi(name, unit, p, label, note, is_rate=False, daily=False, chg_unit=None):
         d, v = last_valid(p, label)
         if v is None:
             return
         d30, pct30 = change(p, label, 30)
         d365, pct365 = change(p, label, 365)
+        use_abs = is_rate or chg_unit == "bp"
         k = {"name": name, "unit": unit, "date": d, "value": v, "note": note,
              "is_rate": is_rate,
-             "chg_30": d30 if is_rate else pct30,
-             "chg_365": d365 if is_rate else pct365}
+             "chg_30": d30 if use_abs else pct30,
+             "chg_365": d365 if use_abs else pct365}
+        if chg_unit:
+            k["chg_unit"] = chg_unit
         age = (TODAY - datetime.date.fromisoformat(d)).days
         if daily and age > STALE_DAYS:
             k["stale_days"] = age
@@ -236,6 +318,11 @@ def build():
     add_kpi("10年期名义利率", "%", p_rr, "10年期名义利率", "FRED DGS10 · 日频", True, True)
     add_kpi("5年期实际利率", "%", p_rr, "5年期实际利率", "FRED DFII5 · 日频", True, True)
     add_kpi("5年期名义利率", "%", p_rr, "5年期名义利率", "FRED DGS5 · 日频", True, True)
+    # 2 年期是政策预期最敏感的一档。实际利率走美联储 GSW 拟合曲线，比 FRED 滞后约
+    # 一周，所以 daily 的陈旧判定对它会常态触发 —— 这里不传 daily，改在 note 里写明。
+    add_kpi("2年期实际利率", "%", p_rr, "2年期实际利率",
+            "美联储 GSW 拟合 · 日频（较 FRED 滞后约一周）", True)
+    add_kpi("2年期名义利率", "%", p_rr, "2年期名义利率", "FRED DGS2 · 日频", True, True)
     add_kpi("市场通胀预期(10年)", "%", p_ie, "市场 · 10年盈亏平衡", "FRED T10YIE · 月末", True)
     add_kpi("消费者通胀预期(5年)", "%", p_ie, "消费者 · 纽约联储5年",
             "纽约联储 SCE 中位数 · 月频", True)
@@ -249,6 +336,10 @@ def build():
     for lab in sorted(p_gpu["series"]):
         if lab.startswith("H100") or lab.startswith("B200"):
             add_kpi("GPU " + lab, "美元/小时", p_gpu, lab, "Silicon Data · 日频", daily=True)
+    credit = credit_bundle(TODAY)
+    for spec in credit["kpis"]:
+        add_kpi(spec["name"], spec["unit"], credit["panel"]["data"], spec["label"],
+                spec["note"], chg_unit=spec.get("chg_unit"), daily=spec.get("daily", False))
     add_kpi("FMS 现金水位", "%", p_fms, "现金水位 %", "美银基金经理调查 · 月频", True)
     add_kpi("FMS 头号拥挤交易", "%", p_fms, "头号拥挤交易 拥挤度 %",
             (fms[-1]["top_crowded_trade"] if fms else "") + " · 月频", True)
@@ -265,20 +356,48 @@ def build():
                          "p_monthly": pctile(m_erp, cur_erp)}
                         if (cur_erp is not None and m_erp) else None),
         "panels": {
-            "real_rate": {"title": "① 利率期限结构：实际 vs 名义（5 / 10 / 30 年）",
-                          "sub": "实线是 TIPS 实际利率，虚线是同期限名义国债利率，同期限同色。"
+            "real_rate": {"title": "① 利率期限结构：实际 vs 名义"
+                                   "（6月 / 1 / 2 / 3 / 5 / 10 / 30 年）",
+                          "sub": "实线是实际利率，虚线是同期限名义利率，同期限同色。"
                                  "两条线之间的竖直间距就是该期限的盈亏平衡通胀 —— "
                                  "名义在涨而间距不变，涨的就是实际利率（钱本身的价格）；"
                                  "间距跟着张开，才是通胀预期在推。"
-                                 "长端实际利率是压估值的那一根，三个期限一起看才知道是"
-                                 "曲线整体抬升还是只有长端在动。"
-                                 "30 年期只有 2010-02 起：30 年 TIPS 2001 年停发、2010 年才重启。",
+                                 "默认只画 2 / 5 / 10 / 30 年，点图例可开关任意一档。"
+                                 "下方横截面是当期的曲线形状，看倒挂与陡平用它。"
+                                 "　实际利率有三种口径，级别不同："
+                                 "5 / 10 / 30 年是 TIPS 固定期限收益率，市场直接定价，最硬"
+                                 "（30 年期只有 2010-02 起，30 年 TIPS 2001 年停发、2010 年重启）；"
+                                 "2 / 3 年是美联储 GSW 的 TIPS 拟合曲线 —— TIPS 固定期限序列"
+                                 "最短就是 5 年，短端只有拟合曲线给，代价是该文件比 FRED 滞后约一周；"
+                                 "6 月与 1 年没有任何市场化来源，只能用名义减克利夫兰联储"
+                                 "模型的 1 年通胀预期派生，标了星号。6 月期连配套期限的预期"
+                                 "都没有（那套模型最短就是 1 年），用 1 年近似，误差量级约"
+                                 "0.1pp、通胀拐点处可到 0.3pp。这两档不进盈亏平衡表：名义减"
+                                 "实际恰好等于当初减去的那个预期，是恒等式不是读数。"
+                                 "　派生口径和市场口径在同一期限上历史是吻合的"
+                                 "（2 年期 2016 年以来中位差 −0.05pp），所以 1 年期那个点偏低"
+                                 "不是口径毛病：当下克利夫兰模型的近端通胀预期比市场的 2 年"
+                                 "盈亏平衡高出约 0.6pp，短端这段落差是这个分歧，不是曲线形状。",
                           "unit": "%", "freq": "日频",
-                          "colors": {"5年期实际利率": 0, "5年期名义利率": 0,
-                                     "10年期实际利率": 1, "10年期名义利率": 1,
-                                     "30年期实际利率": 2, "30年期名义利率": 2},
-                          "dash": ["5年期名义利率", "10年期名义利率", "30年期名义利率"],
-                          "source": "FRED · DFII5/10/30（实际）· DGS5/10/30（名义）",
+                          "month": nom_date,
+                          "tables": rate_tables,
+                          "flat": True,          # 曲线没有排名，首行不着强调色
+                          "colors": {"6月期实际利率(派生)": 0, "6月期名义利率": 0,
+                                     "1年期实际利率(派生)": 1, "1年期名义利率": 1,
+                                     "2年期实际利率": 2, "2年期名义利率": 2,
+                                     "3年期实际利率": 3, "3年期名义利率": 3,
+                                     "5年期实际利率": 4, "5年期名义利率": 4,
+                                     "10年期实际利率": 5, "10年期名义利率": 5,
+                                     "30年期实际利率": 6, "30年期名义利率": 6},
+                          "dash": ["6月期名义利率", "1年期名义利率", "2年期名义利率",
+                                   "3年期名义利率", "5年期名义利率", "10年期名义利率",
+                                   "30年期名义利率"],
+                          "hidden": ["6月期实际利率(派生)", "6月期名义利率",
+                                     "1年期实际利率(派生)", "1年期名义利率",
+                                     "3年期实际利率", "3年期名义利率"],
+                          "source": "FRED · DGS6MO/1/2/3/5/10/30（名义）· DFII5/10/30（实际）"
+                                    "；美联储 GSW feds200805（2/3 年实际）"
+                                    "；FRED EXPINF1YR（6 月 / 1 年派生）",
                           "data": p_rr},
             "infexp": {"title": "② 通胀预期：市场 vs 消费者",
                        "sub": "两个口径长期系统性打架，必须分开看。市场（TIPS 盈亏平衡）是"
@@ -309,11 +428,12 @@ def build():
                         "unit": "美元", "freq": "日频", "log": True,
                         "source": "Coinbase Exchange", "data": p_btc},
             "gpu": {"title": "⑦ GPU 租赁价格指数",
-                    "sub": "Silicon Data 各卡型小时租赁基准价。公开层只放出滚动 7 天窗口，"
+                    "sub": gpu_stale + "Silicon Data 各卡型小时租赁基准价。公开层只放出滚动 7 天窗口，"
                            "本仓库每日抓取累积，历史自 2026-08-23 起在此逐日生长。",
                     "unit": "美元/小时", "freq": "日频",
                     "source": "Silicon Data · SiliconIndex", "data": p_gpu},
-            "fms": {"title": "⑧ 美银基金经理调查：拥挤交易与反向交易",
+            "credit": credit["panel"],
+            "fms": {"title": "⑨ 美银基金经理调查：拥挤交易与反向交易",
                     "sub": "BofA Global FMS 月度问卷。现金水位是老牌反向指标"
                            "（<4.0% 触发 sell signal）；拥挤度看的是共识有多挤，"
                            "反向交易看的是没人站的那一边。" + fms_stale,
@@ -321,7 +441,7 @@ def build():
                     "tables": fms_tables,
                     "source": "BofA Global Fund Manager Survey（派生数字口径，不含原图）",
                     "data": p_fms},
-            "normalized": {"title": "⑨ 跨资产归一对比",
+            "normalized": {"title": "⑩ 跨资产归一对比",
                            "sub": "所选区间的起点 = 100，对数坐标；切换区间基期会跟着走。"
                                   "看的是相对赔率，不是绝对价格。",
                            "unit": "指数 (区间起点=100)", "freq": "日频", "log": True,
@@ -341,12 +461,22 @@ def write_summary(d):
              "|---|---:|---|---:|---:|"]
     for k in d["kpis"]:
         unit = (" " + k["unit"]) if k["unit"] and k["unit"] != "%" else k["unit"]
-        val = "%s%s" % (("{:,.2f}".format(k["value"]) if k["value"] >= 100
-                         else "%.2f" % k["value"]), unit)
+        if k.get("chg_unit") == "bp":
+            v = k["value"]
+            if abs(v - round(v)) < 0.05:
+                num = "{:,.0f}".format(v) if v >= 1000 else str(int(round(v)))
+            else:
+                num = "{:,.1f}".format(v) if v >= 1000 else "%.1f" % v
+            val = num + " bp"
+        else:
+            val = "%s%s" % (("{:,.2f}".format(k["value"]) if k["value"] >= 100
+                             else "%.2f" % k["value"]), unit)
 
         def fmt(x):
             if x is None:
                 return "—"
+            if k.get("chg_unit") == "bp":
+                return "%+.0f bp" % x if abs(x - round(x)) < 0.05 else "%+.1f bp" % x
             return ("%+.2f pp" % x) if k["is_rate"] else ("%+.1f%%" % x)
         date = k["date"] + (" ⚠ %d 天没更新" % k["stale_days"] if k.get("stale_days") else "")
         lines.append("| %s | %s | %s | %s | %s |"
@@ -359,6 +489,33 @@ def write_summary(d):
             continue
         lines.append("| %s | %s | %s | %s | %d |"
                      % (p["title"], p["freq"], dd[0], dd[-1], len(dd)))
+    sheet = (d["panels"].get("credit") or {}).get("sheet") or {}
+    if sheet.get("benchmark") or sheet.get("rows"):
+        lines += ["", "## AI 产业链信用利差（5Y CDS，bp，成交回报）", ""]
+        bench = sheet.get("benchmark")
+        if bench:
+            lines.append("基准 CDX.NA.IG 5Y 中位数 **%s bp**（截至 %s，1周 %s，1月 %s，风险中性 PD %s%%）。"
+                         % (bench["bp"], bench["as_of"],
+                            "—" if bench.get("chg_1w") is None else "%+.1f bp" % bench["chg_1w"],
+                            "—" if bench.get("chg_1m") is None else "%+.1f bp" % bench["chg_1m"],
+                            bench.get("pd_rn")))
+            lines.append("")
+        lines += ["| 名称 | 分组 | 5Y CDS | 1周 | 1月 | 风险中性 PD | 截至 |",
+                  "|---|---|---:|---:|---:|---:|---|"]
+        for r in sheet.get("rows") or []:
+            def signed(v):
+                if v is None:
+                    return "—"
+                return "%+.0f bp" % v if abs(v - round(v)) < 0.05 else "%+.1f bp" % v
+            stale = " ⚠" if r.get("stale") else ""
+            lines.append("| %s | %s | %s | %s | %s | %s%% | %s%s |" % (
+                r["name"], r["group"], r["bp"], signed(r.get("chg_1w")), signed(r.get("chg_1m")),
+                r.get("pd_rn"), r["as_of"], stale))
+        lines += ["", "Meta 是超大规模算力的买方，并不是亚马逊、微软、Alphabet、甲骨文那种意义上的公有云厂商。",
+                  "风险中性 PD 用 R=40%、PD=1−e^(−5s/0.6)，不是真实世界违约率。",
+                  "来源：irates.today 汇总的 SEC / CFTC 公开成交。没有成交的名字不进表。"]
+        for c in sheet.get("coverage") or []:
+            lines.append("- %s：%s" % (c["group"], c["text"]))
     lines += ["", "> 完整历史见 `data/*.csv`；看板见 `index.html`。"]
     txt = "\n".join(lines) + "\n"
     with open(os.path.join(DATA, "latest.md"), "w", encoding="utf-8") as fh:

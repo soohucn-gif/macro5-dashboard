@@ -17,6 +17,8 @@
     紧随其后；30 日变动越过阈值的单独提示：
     实际/名义利率 ±10bp、股指 ±2%、黄金 ±2%、BTC ±5%。
   - 发送失败以非零退出，让 Actions 把它标红。
+  - 若 data/commentary.md 是**今天**生成的，附在数值后面。缺了就不附 ——
+    点评是加分项，任何情况下都不能挡住这条推送。
 """
 import datetime
 import json
@@ -36,7 +38,8 @@ BJT = datetime.timezone(datetime.timedelta(hours=8))
 # 否则"实际+22bp、名义+22bp"两条说的是同一件事，占版面还不给信息。
 TENORS = [("30y", "30年期实际利率", "30年期名义利率"),
           ("10y", "10年期实际利率", "10年期名义利率"),
-          ("5y", "5年期实际利率", "5年期名义利率")]
+          ("5y", "5年期实际利率", "5年期名义利率"),
+          ("2y", "2年期实际利率", "2年期名义利率")]
 RATE_THR = 0.10          # pp
 BE_THR = 0.05            # pp，盈亏平衡自身的变动阈值
 
@@ -104,20 +107,32 @@ def compose(dash, report, build_failed):
     def g(name):
         return k.get(name)
 
-    r30, r10, r5 = g("30年期实际利率"), g("10年期实际利率"), g("5年期实际利率")
-    n30, n10, n5 = g("30年期名义利率"), g("10年期名义利率"), g("5年期名义利率")
-    if r30 and r10 and r5:
-        lines.append("实际 30y %.2f%% / 10y %.2f%% / 5y %.2f%%  (%s)"
-                     % (r30["value"], r10["value"], r5["value"], r10["date"][5:]))
-    if n30 and n10 and n5:
-        lines.append("名义 30y %.2f%% / 10y %.2f%% / 5y %.2f%%"
-                     % (n30["value"], n10["value"], n5["value"]))
-    # 盈亏平衡通胀 = 名义 − 实际，用同一天的 KPI 现算，避免月频那条序列的滞后
-    if n10 and r10 and n10["date"] == r10["date"]:
-        be10 = n10["value"] - r10["value"]
-        be30 = (n30["value"] - r30["value"]) if (n30 and r30) else None
-        lines.append("盈亏平衡 10y %.2f%%%s" %
-                     (be10, "" if be30 is None else " / 30y %.2f%%" % be30))
+    # 三条曲线直接读面板的当期横截面，不再拿 KPI 现拼：横截面已经保证「同一天的
+    # 点才进同一条曲线」，而 KPI 是各序列各自的最新值，混起来播出去就是一条假曲线。
+    SHORT = {"6月": "6m", "1年": "1y", "2年": "2y", "3年": "3y",
+             "5年": "5y", "10年": "10y", "30年": "30y"}
+
+    def curve_line(title_prefix, label):
+        t = next((x for x in (dash.get("panels", {}).get("real_rate", {}).get("tables") or [])
+                  if x.get("title", "").startswith(title_prefix)), None)
+        if not t:
+            return
+        segs = []
+        for i in t["items"]:
+            if i.get("pct") is None:
+                continue
+            star = "*" if i["label"].endswith("*") else ""
+            segs.append("%s%s %.2f" % (SHORT.get(i["label"].rstrip("*"), i["label"]),
+                                       star, i["pct"]))
+        if segs:
+            lines.append("%s %s  (%s)" % (label, " ".join(segs), t["note"][5:10]))
+
+    curve_line("名义利率曲线", "名义")
+    curve_line("实际利率曲线", "实际")
+    curve_line("盈亏平衡", "盈亏平衡")
+    if any(l.startswith("实际") and "*" in l for l in lines):
+        lines.append("　带*的 6m / 1y 无市场化来源，是名义减克利夫兰联储模型 1 年预期"
+                     "派生的，口径与其余档不同")
     erp = g("隐含股权风险溢价")
     ep = dash.get("erp_pctiles")
     if ep and ep.get("p_monthly") is not None:
@@ -137,7 +152,19 @@ def compose(dash, report, build_failed):
                      % (num(gold["value"]), yoy(gold), num(btc["value"]), yoy(btc)))
     h100, b200 = g("GPU H100 · Neo-Cloud"), g("GPU B200 · Neo-Cloud")
     if h100 and b200:
-        lines.append("GPU H100 $%.2f/h · B200 $%.2f/h" % (h100["value"], b200["value"]))
+        seg = "GPU H100 $%.2f/h · B200 $%.2f/h" % (h100["value"], b200["value"])
+        # 上游停更时必须标出数据日期，否则旧价会被当成今天的（参照 2026-09-01 那次实际利率）
+        try:
+            age = (datetime.datetime.now(BJT).date()
+                   - datetime.date.fromisoformat(h100["date"])).days
+        except (TypeError, ValueError):
+            age = 0
+        if age >= 3:
+            seg += "（截至%s，上游已%d天未放数）" % (h100["date"][5:], age)
+        lines.append(seg)
+    credit_line = _credit_line(dash)
+    if credit_line:
+        lines.append(credit_line)
 
     alerts = []
     for short, real_name, nom_name in TENORS:
@@ -146,8 +173,11 @@ def compose(dash, report, build_failed):
         dn = nx.get("chg_30") if nx else None
         if dr is None and dn is None:
             continue
-        # 盈亏平衡的变动 = 名义变动 − 实际变动
-        dbe = (dn - dr) if (dr is not None and dn is not None) else None
+        # 盈亏平衡的变动 = 名义变动 − 实际变动。但两条腿必须锚在同一天：
+        # 2 年期实际走美联储 GSW，比 FRED 的名义滞后约一周，两个 30 日窗口错开
+        # 几个交易日，相减得到的「通胀预期变动」就是窗口差造成的噪音，不是信号。
+        same_day = bool(rx and nx and rx.get("date") == nx.get("date"))
+        dbe = (dn - dr) if (dr is not None and dn is not None and same_day) else None
         if dr is not None and abs(dr) >= RATE_THR:
             tail = ""
             if dbe is not None and abs(dbe) >= BE_THR:
@@ -167,8 +197,68 @@ def compose(dash, report, build_failed):
     if alerts:
         lines.append("⚠ 30日变动：" + "，".join(alerts))
 
+    note = today_commentary()
+    if note:
+        lines.append("")
+        lines.append(note)
+
     lines.append(DASHBOARD_URL)
     return "\n".join(lines)
+
+
+COMMENTARY = os.path.join(DATA, "commentary.md")
+
+
+def _bp(v):
+    if v is None:
+        return "—"
+    n = float(v)
+    body = str(int(round(n))) if abs(n - round(n)) < 0.05 else "%.1f" % n
+    return body
+
+
+def _signed_bp(v):
+    if v is None:
+        return ""
+    n = float(v)
+    sign = "+" if n > 0 else ("-" if n < 0 else "")
+    return sign + _bp(abs(n))
+
+
+def _credit_line(dash):
+    """飞书里的一行信用利差。没有这块数据就跳过，不能挡住其余推送。"""
+    try:
+        sheet = ((dash.get("panels") or {}).get("credit") or {}).get("sheet") or {}
+        rows = sheet.get("rows") or []
+        bits = []
+        for r in rows[:3]:
+            bit = "%s %s" % (r.get("name"), _bp(r.get("bp")))
+            w = _signed_bp(r.get("chg_1w"))
+            if w:
+                bit += "(%s/1周)" % w
+            bits.append(bit)
+        bench = sheet.get("benchmark")
+        if bench and bench.get("bp") is not None:
+            bits.append("CDX IG %s" % _bp(bench.get("bp")))
+        if not bits:
+            return ""
+        return "信用利差 5Y CDS " + " · ".join(bits) + " bp（成交回报）"
+    except Exception:                                    # noqa: BLE001
+        return ""
+
+
+def today_commentary():
+    """读当日点评。非今天生成的、读不到的，一律当没有 —— 宁可不附，不可附旧的。"""
+    try:
+        with open(COMMENTARY, encoding="utf-8") as fh:
+            raw = fh.read()
+    except OSError:
+        return ""
+    today = datetime.datetime.now(BJT).strftime("%Y-%m-%d")
+    head, _, body = raw.partition("\n")
+    if not head.startswith("<!--") or today not in head:
+        return ""
+    return body.strip()
 
 
 def send(text):

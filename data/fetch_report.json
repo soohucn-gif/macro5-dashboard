@@ -1,55 +1,63 @@
 {
-  "run_at_utc": "2026-10-22T00:42:36+00:00",
+  "run_at_utc": "2026-12-28T02:08:34+00:00",
   "full": false,
   "jobs": [
     {
-      "job": "fetch_real_rate",
+      "job": "real_rates",
       "label": "实际利率期限结构",
-      "ok": false,
-      "error": "RuntimeError: GET failed after 4 tries: https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFII5 (ValueError: FRED DFII5: unexpected header ['<!doctype html>'])"
+      "ok": true,
+      "rows": 16231,
+      "added": 0,
+      "last_date": "2026-12-24"
     },
     {
-      "job": "fetch_inflation_expectations",
+      "job": "inflation_expectations",
       "label": "通胀预期",
-      "ok": false,
-      "error": "RuntimeError: GET failed after 4 tries: https://fred.stlouisfed.org/graph/fredgraph.csv?id=T30YIEM (ValueError: FRED T30YIEM: unexpected header ['<!doctype html>'])"
+      "ok": true,
+      "rows": 588,
+      "added": 0,
+      "last_date": "2026-12-01"
     },
     {
-      "job": "fetch_equity",
+      "job": "equity_indices",
       "label": "股指",
-      "ok": false,
-      "error": "RuntimeError: GET failed after 4 tries: https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500 (ValueError: FRED SP500: unexpected header ['<!doctype html>'])"
+      "ok": true,
+      "rows": 14093,
+      "added": 0,
+      "last_date": "2026-12-24"
     },
     {
       "job": "gold",
       "label": "黄金",
       "ok": true,
-      "rows": 14709,
+      "rows": 14775,
       "added": 1,
-      "last_date": "2026-10-22",
+      "last_date": "2026-12-28",
       "source": "gold-api.com（备用）"
     },
     {
       "job": "bitcoin",
       "label": "比特币",
       "ok": true,
-      "rows": 4113,
+      "rows": 4180,
       "added": 1,
-      "last_date": "2026-10-22"
+      "last_date": "2026-12-28"
     },
     {
-      "job": "fetch_gpu",
+      "job": "gpu_rental",
       "label": "GPU租赁指数",
-      "ok": false,
-      "error": "RuntimeError: silicon data: 0 points parsed"
+      "ok": true,
+      "rows": 889,
+      "added": 7,
+      "last_date": "2026-12-27"
     },
     {
       "job": "erp_monthly",
       "label": "隐含股权风险溢价",
       "ok": true,
-      "rows": 218,
+      "rows": 220,
       "added": 0,
-      "last_date": "2026-10-01"
+      "last_date": "2026-12-01"
     },
     {
       "job": "erp_annual",
@@ -58,6 +66,14 @@
       "rows": 65,
       "added": 0,
       "last_date": "2025"
+    },
+    {
+      "job": "credit_spreads",
+      "label": "AI信用利差",
+      "ok": true,
+      "rows": 1740,
+      "added": 0,
+      "last_date": "2026-12-24"
     }
   ]
 }
