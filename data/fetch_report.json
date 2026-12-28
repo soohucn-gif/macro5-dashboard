@@ -1,5 +1,5 @@
 {
-  "run_at_utc": "2026-12-27T05:42:13+00:00",
+  "run_at_utc": "2026-12-28T02:08:34+00:00",
   "full": false,
   "jobs": [
     {
@@ -30,26 +30,26 @@
       "job": "gold",
       "label": "黄金",
       "ok": true,
-      "rows": 14774,
-      "added": 0,
-      "last_date": "2026-12-27",
+      "rows": 14775,
+      "added": 1,
+      "last_date": "2026-12-28",
       "source": "gold-api.com（备用）"
     },
     {
       "job": "bitcoin",
       "label": "比特币",
       "ok": true,
-      "rows": 4179,
-      "added": 0,
-      "last_date": "2026-12-27"
+      "rows": 4180,
+      "added": 1,
+      "last_date": "2026-12-28"
     },
     {
       "job": "gpu_rental",
       "label": "GPU租赁指数",
       "ok": true,
-      "rows": 882,
-      "added": 0,
-      "last_date": "2026-12-26"
+      "rows": 889,
+      "added": 7,
+      "last_date": "2026-12-27"
     },
     {
       "job": "erp_monthly",
@@ -73,8 +73,7 @@
       "ok": true,
       "rows": 1740,
       "added": 0,
-      "last_date": "2026-12-24",
-      "source": "单名汇总页没对上（GET failed after 2 tries: https://irates.today/names.html (HTTPError: HTTP Error 403: Forbidden)），5Y 笔数留空"
+      "last_date": "2026-12-24"
     }
   ]
 }
