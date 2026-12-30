@@ -1,5 +1,5 @@
 {
-  "run_at_utc": "2026-12-30T00:12:50+00:00",
+  "run_at_utc": "2026-12-30T00:20:06+00:00",
   "full": false,
   "jobs": [
     {
@@ -7,7 +7,7 @@
       "label": "实际利率期限结构",
       "ok": true,
       "rows": 16233,
-      "added": 1,
+      "added": 0,
       "last_date": "2026-12-29"
     },
     {
@@ -31,7 +31,7 @@
       "label": "黄金",
       "ok": true,
       "rows": 14784,
-      "added": 1,
+      "added": 0,
       "last_date": "2026-12-30",
       "source": "Coinbase PAXG（备用）"
     },
@@ -40,7 +40,7 @@
       "label": "比特币",
       "ok": true,
       "rows": 4182,
-      "added": 1,
+      "added": 0,
       "last_date": "2026-12-30"
     },
     {
@@ -48,7 +48,7 @@
       "label": "GPU租赁指数",
       "ok": true,
       "rows": 903,
-      "added": 7,
+      "added": 0,
       "last_date": "2026-12-29"
     },
     {
@@ -72,7 +72,7 @@
       "label": "AI信用利差",
       "ok": true,
       "rows": 1747,
-      "added": 3,
+      "added": 0,
       "last_date": "2026-12-29"
     },
     {
