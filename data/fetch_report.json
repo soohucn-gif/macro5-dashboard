@@ -1,5 +1,5 @@
 {
-  "run_at_utc": "2027-01-01T02:44:49+00:00",
+  "run_at_utc": "2027-01-01T06:51:08+00:00",
   "full": false,
   "jobs": [
     {
@@ -22,9 +22,9 @@
       "job": "equity_indices",
       "label": "股指",
       "ok": true,
-      "rows": 14096,
-      "added": 0,
-      "last_date": "2026-12-30"
+      "rows": 14097,
+      "added": 1,
+      "last_date": "2026-12-31"
     },
     {
       "job": "gold",
@@ -80,9 +80,9 @@
       "job": "cash_allocations",
       "label": "居民现金水位(Fed+AAII)",
       "ok": true,
-      "rows": 307,
-      "added": 0,
-      "last_date": "2026-11-01",
+      "rows": 308,
+      "added": 1,
+      "last_date": "2026-12-01",
       "source": "FRED Z.1 + AAII"
     }
   ]
