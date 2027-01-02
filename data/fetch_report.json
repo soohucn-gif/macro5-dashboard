@@ -1,5 +1,5 @@
 {
-  "run_at_utc": "2027-01-02T02:42:49+00:00",
+  "run_at_utc": "2027-01-02T06:07:34+00:00",
   "full": false,
   "jobs": [
     {
@@ -57,7 +57,7 @@
       "label": "隐含股权风险溢价",
       "ok": true,
       "rows": 221,
-      "added": 1,
+      "added": 0,
       "last_date": "2027-01-01"
     },
     {
@@ -65,7 +65,7 @@
       "label": "年度ERP(65年)",
       "ok": true,
       "rows": 66,
-      "added": 1,
+      "added": 0,
       "last_date": "2026"
     },
     {
