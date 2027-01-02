@@ -1748,4 +1748,5 @@ date,slug,name,name_cn,group,kind,cds_5y_bp,prints,prints_scope,source
 2026-12-29,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,56.4,146,5y,irates.today/cftc-cdx-ig
 2026-12-29,ibm,ibm,ibm,其他/实验室,single,59,1,all_tenors,irates.today/sec-tape
 2026-12-30,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,56.9,159,5y,irates.today/cftc-cdx-ig
+2026-12-31,cdx-na-ig,CDX.NA.IG,CDX IG,基准,benchmark,58.3,104,5y,irates.today/cftc-cdx-ig
 2026-12-31,dell,Dell,戴尔,芯片/硬件,single,72.5,3,all_tenors,irates.today/sec-tape

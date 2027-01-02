@@ -1,5 +1,5 @@
 {
-  "run_at_utc": "2027-01-01T06:51:08+00:00",
+  "run_at_utc": "2027-01-02T00:13:04+00:00",
   "full": false,
   "jobs": [
     {
@@ -23,25 +23,25 @@
       "label": "股指",
       "ok": true,
       "rows": 14097,
-      "added": 1,
+      "added": 0,
       "last_date": "2026-12-31"
     },
     {
       "job": "gold",
       "label": "黄金",
       "ok": true,
-      "rows": 14786,
-      "added": 0,
-      "last_date": "2027-01-01",
+      "rows": 14787,
+      "added": 1,
+      "last_date": "2027-01-02",
       "source": "Coinbase PAXG（备用）"
     },
     {
       "job": "bitcoin",
       "label": "比特币",
       "ok": true,
-      "rows": 4184,
-      "added": 0,
-      "last_date": "2027-01-01"
+      "rows": 4185,
+      "added": 1,
+      "last_date": "2027-01-02"
     },
     {
       "job": "gpu_rental",
@@ -49,7 +49,8 @@
       "ok": true,
       "rows": 917,
       "added": 0,
-      "last_date": "2026-12-31"
+      "last_date": "2026-12-31",
+      "source": "Silicon Data（本轮缺 h100/neo-cloud、h100/hyperscaler、h200/neo-cloud、a100/neo-cloud、a100/hyperscaler、b200/neo-cloud、mi300x/neo-cloud）"
     },
     {
       "job": "erp_monthly",
@@ -71,8 +72,8 @@
       "job": "credit_spreads",
       "label": "AI信用利差",
       "ok": true,
-      "rows": 1750,
-      "added": 0,
+      "rows": 1751,
+      "added": 1,
       "last_date": "2026-12-31",
       "source": "单名汇总页没对上（GET failed after 2 tries: https://irates.today/names.html (HTTPError: HTTP Error 403: Forbidden)），5Y 笔数留空"
     },
@@ -81,7 +82,7 @@
       "label": "居民现金水位(Fed+AAII)",
       "ok": true,
       "rows": 308,
-      "added": 1,
+      "added": 0,
       "last_date": "2026-12-01",
       "source": "FRED Z.1 + AAII"
     }
